@@ -90,9 +90,8 @@ footer{
   --danger-glow: rgba(255, 92, 92, 0.35);
 }
  
-.mod-zlyttya .toolbar{ margin-bottom:16px; display:flex; gap:8px; }
-.mod-zlyttya .btn-add-machine{ flex:1; padding:14px; font-size:15px; }
-.mod-zlyttya .btn-print{ flex:none; padding:14px 16px; font-size:16px; }
+.mod-zlyttya .toolbar{ margin-bottom:16px; }
+.mod-zlyttya .btn-add-machine{ width:100%; padding:14px; font-size:15px; }
 .mod-zlyttya .add-modal{ max-width:460px; }
  
 .mod-zlyttya .form-grid{
@@ -268,7 +267,6 @@ footer{
 .mod-tracker .btn-ghost{ background:transparent; }
 .mod-tracker .btn-block{ width:100%; }
 .mod-tracker .btn-sm{ padding:6px 10px; font-size:12px; border-radius:6px; }
-.mod-tracker .btn-print{ flex:none; font-size:15px; padding:10px 14px; }
  
 .mod-tracker .empty{
   text-align:center; color:var(--text-dim); padding:50px 20px; font-size:13.5px; line-height:1.6;
@@ -404,11 +402,161 @@ footer{
 .mod-tracker .order-card:active{ background:var(--surface-2); }
 .mod-tracker .order-card.matched{ border-left-color:var(--green); box-shadow:0 0 10px rgba(56,201,138,.15); }
 .mod-tracker .order-card.warn{ border-left-color:var(--red); }
-.mod-tracker .order-card .oc-date{ font-family:var(--mono); font-size:10.5px; color:var(--text-muted); margin-bottom:2px; }
 .mod-tracker .order-card .oc-no{ font-family:var(--mono); font-size:10px; color:var(--text-dim); word-break:break-all; }
 .mod-tracker .order-card .oc-main{ font-family:var(--mono); font-weight:700; font-size:14.5px; color:var(--amber); margin-top:4px; line-height:1.3; word-break:break-word; }
+.mod-tracker .order-card .oc-date{ font-family:var(--mono); font-size:11px; color:var(--text-muted); margin-top:4px; }
 .mod-tracker .order-card.matched .oc-main{ color:var(--green); }
 .mod-tracker .order-card.warn .oc-main{ color:var(--red); }
+.mod-tracker .order-card .oc-match{ font-size:10.5px; font-weight:700; color:var(--green); margin-top:6px; display:flex; align-items:center; gap:4px; letter-spacing:.02em; }
+.mod-tracker .order-card .oc-waiting{ font-size:10.5px; font-weight:600; color:var(--text-dim); margin-top:6px; letter-spacing:.02em; }
+
+/* ---- Тумблер "Етикетку принесено" на картці заявки ---- */
+.mod-tracker .oc-brought-row{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  margin-top:8px; padding-top:8px; border-top:1px solid var(--border);
+}
+.mod-tracker .oc-brought-label{ font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+.mod-tracker .oc-brought-switch{
+  position:relative; width:34px; height:19px; border-radius:20px; background:var(--surface-3);
+  border:1px solid var(--border); flex:none; cursor:pointer; transition:background .15s, border-color .15s;
+}
+.mod-tracker .oc-brought-switch::after{
+  content:""; position:absolute; top:1px; left:1px; width:15px; height:15px; border-radius:50%;
+  background:var(--text-dim); transition:transform .15s, background .15s;
+}
+.mod-tracker .oc-brought-switch.on{ background:rgba(56,201,138,.18); border-color:var(--green); }
+.mod-tracker .oc-brought-switch.on::after{ transform:translateX(15px); background:var(--green); box-shadow:0 0 6px 1px rgba(56,201,138,.65); }
+
+.mod-tracker .order-card .oc-ilosc{ font-family:var(--mono); font-size:11px; color:var(--text-muted); margin-top:4px; }
+/* Зелена лампочка-індикатор "принесено", яка дублюється у Етикетках та Нових зліценіях */
+.mod-tracker .brought-dot{
+  width:9px; height:9px; border-radius:50%; flex:none; background:var(--surface-3); border:1px solid var(--border);
+}
+.mod-tracker .brought-dot.on{ background:var(--green); border-color:var(--green); box-shadow:0 0 6px 1px rgba(56,201,138,.65); animation:tr-pulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce){ .mod-tracker .brought-dot.on{ animation:none; } }
+.mod-tracker .label-row .brought-wrap{ display:flex; align-items:center; gap:5px; margin-top:4px; }
+.mod-tracker .label-row .brought-wrap span{ font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+
+/* ---- Нові зліценія: сині картки, стиль як у "Заявка" ---- */
+.mod-tracker .order-card.new-zlecenie{ border-left-color:#2f7cf6; }
+.mod-tracker .order-card.new-zlecenie .oc-no{ color:#5a9bff; }
+.mod-tracker .order-card.new-zlecenie .oc-main{ color:#2f7cf6; }
+.mod-tracker .order-card.new-zlecenie .oc-date{ color:#5a9bff; }
+.mod-tracker .order-card.new-zlecenie .oc-label{ font-family:var(--mono); font-size:12px; color:#2f7cf6; margin-top:6px; font-weight:700; }
+.mod-tracker .order-card.new-zlecenie .oc-label.oc-label-missing{ color:var(--text-dim); font-weight:400; }
+.mod-tracker .order-card.new-zlecenie .brought-wrap{ display:flex; align-items:center; gap:5px; margin-top:6px; }
+.mod-tracker .order-card.new-zlecenie .brought-wrap span{ font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+/* Картки без коду етикетки - підсвічені зеленим, щоб було видно, що очікують етикетку */
+.mod-tracker .order-card.new-zlecenie.missing-label{ border-left-color:var(--green); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-no{ color:var(--green); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-main{ color:var(--green); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-date{ color:var(--green); }
+/* Щойно додані картки (перші 10 хв) - підсвічені червоним, щоб було видно свіжі надходження */
+.mod-tracker .order-card.new-zlecenie.fresh-card{ border-left-color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.fresh-card .oc-no{ color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.fresh-card .oc-main{ color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.fresh-card .oc-date{ color:var(--red); }
+
+/* ======================= MODULE: HALE (схеми зал) ======================= */
+.mod-hale .hl-sub{ display:flex; gap:6px; margin-bottom:12px; }
+.mod-hale .hl-sub button{
+  flex:1; padding:11px 4px; cursor:pointer; background:#0e0820; color:#9a8fc7;
+  border:1.5px solid #2c2150; border-radius:10px; font-size:14px; font-weight:700; letter-spacing:.06em;
+  transition:color .2s, border-color .2s, box-shadow .2s;
+}
+.mod-hale .hl-sub button.active{
+  color:#fff; border-color:var(--c); text-shadow:0 0 8px var(--c);
+  box-shadow:0 0 12px var(--c), inset 0 0 12px color-mix(in srgb, var(--c) 35%, transparent);
+}
+.mod-hale .hl-sub button:nth-child(1){ --c:#00e5ff; }
+.mod-hale .hl-sub button:nth-child(2){ --c:#ff2bd6; }
+.mod-hale .hl-sub button:nth-child(3){ --c:#b6ff00; }
+.mod-hale .hl-legend{ display:flex; gap:14px; justify-content:center; margin:0 0 10px; font-size:12px; color:#bdb3e6; }
+.mod-hale .hl-legend span{ display:flex; align-items:center; gap:6px; }
+.mod-hale .hl-legend i{ width:12px; height:12px; border-radius:3px; border:2px solid var(--k); box-shadow:0 0 8px var(--k); }
+.mod-hale .hl-legend i.dot{ border-radius:50%; background:#39ff6a; border-color:#eaffee; box-shadow:0 0 8px #39ff6a; }
+.mod-hale .hl-view{ display:none; }
+.mod-hale .hl-view.active{ display:block; }
+.mod-hale svg{ width:100%; height:auto; display:block; }
+.mod-hale .hl-frame{
+  fill:rgba(138,91,255,.05); stroke:#8a5bff; stroke-width:3; stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px #8a5bff) drop-shadow(0 0 12px rgba(138,91,255,.55));
+}
+.mod-hale .hl-wall{ fill:none; stroke:#5a3fb0; stroke-width:2; opacity:.8; }
+.mod-hale .hl-title{
+  fill:#d9c9ff; font-weight:800; letter-spacing:2px; text-anchor:middle; dominant-baseline:central;
+  filter:drop-shadow(0 0 6px #8a5bff);
+}
+.mod-hale .hl-m{ cursor:pointer; }
+.mod-hale .hl-m.S{ --k:#00e5ff; } .mod-hale .hl-m.J{ --k:#ff2bd6; } .mod-hale .hl-m.V{ --k:#b6ff00; }
+.mod-hale .hl-m rect{
+  fill:color-mix(in srgb, var(--k) 12%, #0a0618); stroke:var(--k); stroke-width:3;
+  filter:drop-shadow(0 0 3px var(--k)) drop-shadow(0 0 10px var(--k)); transition:fill .2s;
+}
+.mod-hale .hl-m:active rect{ fill:color-mix(in srgb, var(--k) 45%, #0a0618); }
+.mod-hale .hl-m text{
+  fill:#fff; font-weight:800; text-anchor:middle; dominant-baseline:central; pointer-events:none;
+  filter:drop-shadow(0 0 4px var(--k));
+}
+.mod-hale .hl-dot{ fill:#39ff6a; stroke:#eaffee; stroke-width:1.5; opacity:0; pointer-events:none;
+  filter:drop-shadow(0 0 4px #39ff6a) drop-shadow(0 0 9px #39ff6a); }
+.mod-hale .hl-m.live .hl-dot{ opacity:1; animation:hl-pulse 1.8s ease-in-out infinite; }
+@keyframes hl-pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+@media (prefers-reduced-motion: reduce){ .mod-hale .hl-m.live .hl-dot{ animation:none; } }
+.mod-hale .hl-count{ text-align:center; margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:.04em; color:#00e5ff; text-shadow:0 0 8px #00e5ff; }
+/* машина, на якій є зліценіє, "працює": рамка біжить по колу + заливка пульсує */
+.mod-hale .hl-m.working rect{
+  stroke-dasharray:16 9;
+  animation:hl-march 1s linear infinite, hl-fill 2.2s ease-in-out infinite;
+}
+@keyframes hl-march{ to{ stroke-dashoffset:-25; } }
+@keyframes hl-fill{
+  0%,100%{ fill:color-mix(in srgb, var(--k) 12%, #0a0618); }
+  50%{ fill:color-mix(in srgb, var(--k) 60%, #0a0618); }
+}
+@media (prefers-reduced-motion: reduce){ .mod-hale .hl-m.working rect{ animation:none; stroke-dasharray:none; } }
+
+/* інформаційна панель машини */
+.mod-tracker .hl-card{ background:var(--surface-2); border:1px solid var(--border); border-left:3px solid #2f7cf6; border-radius:8px; padding:9px 11px; margin-bottom:8px; font-size:12.5px; cursor:pointer; }
+.mod-tracker .hl-card.past{ opacity:.55; }
+.mod-tracker .hl-card-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+.mod-tracker .hl-num{ font-family:var(--mono); font-weight:700; font-size:13px; color:#5a9bff; word-break:break-all; }
+.mod-tracker .hl-x{ flex:none; width:22px; height:22px; padding:0; background:transparent; border:1px solid var(--amber-dim); color:var(--red); border-radius:5px; font-size:12px; line-height:1; cursor:pointer; }
+.mod-tracker .hl-xrow{ display:flex; justify-content:flex-end; margin-top:6px; }
+.mod-tracker .hl-chip.hl-overdue{ margin:0; font-size:9.5px; letter-spacing:.05em; border:1px solid var(--red); }
+.mod-tracker .hl-card.past{ border-left-color:var(--red); }
+.mod-tracker .hl-kv span.hl-label{ color:#39ff6a; font-weight:700; text-shadow:0 0 6px #39ff6a, 0 0 14px rgba(57,255,106,.7); }
+.mod-tracker .hl-brought{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-size:10.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+.mod-tracker .hl-brought .oc-brought-switch.dis{ opacity:.35; pointer-events:none; }
+.mod-tracker .hl-detail{ margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); cursor:default; }
+.mod-tracker .hl-hint{ font-size:10.5px; color:var(--text-dim); margin-top:6px; }
+.mod-tracker .hl-del{ margin-top:8px; width:100%; background:transparent; color:var(--red); border:1px solid var(--amber-dim); border-radius:7px; padding:7px; font-size:12px; font-weight:600; cursor:pointer; }
+.mod-tracker .hl-del:active{ background:rgba(227,91,61,.12); }
+.mod-tracker .hl-head{ display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+.mod-tracker .hl-head h2{ margin:0; font-size:20px; font-family:var(--mono); }
+.mod-tracker .hl-live{
+  font-size:10.5px; font-weight:700; color:#39ff6a; display:flex; align-items:center; gap:5px; letter-spacing:.04em;
+}
+.mod-tracker .hl-live::before{ content:""; width:9px; height:9px; border-radius:50%; background:#39ff6a; box-shadow:0 0 8px 2px rgba(57,255,106,.7); }
+.mod-tracker .hl-close{ margin-left:auto; background:transparent; border:none; color:var(--text-dim); font-size:18px; padding:4px 8px; cursor:pointer; }
+.mod-tracker .hl-sec{ margin-top:16px; }
+.mod-tracker .hl-sec-title{
+  font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em;
+  border-bottom:1px solid var(--border); padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between;
+}
+.mod-tracker .hl-item{ background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:8px; padding:9px 11px; margin-bottom:8px; font-size:12.5px; }
+.mod-tracker .hl-item.zl{ border-left-color:#ff9f1c; }
+.mod-tracker .hl-item.no{ border-left-color:#2f7cf6; }
+.mod-tracker .hl-item.ok{ border-left-color:var(--green); }
+.mod-tracker .hl-item.lb{ border-left-color:var(--green); }
+.mod-tracker .hl-kv{ display:flex; justify-content:space-between; gap:10px; padding:2px 0; }
+.mod-tracker .hl-kv span:first-child{ color:var(--text-dim); flex:none; }
+.mod-tracker .hl-kv span:last-child{ text-align:right; font-family:var(--mono); word-break:break-word; }
+.mod-tracker .hl-big{ font-family:var(--mono); font-size:24px; font-weight:700; margin-bottom:4px; }
+.mod-tracker .hl-empty{ color:var(--text-dim); font-size:12px; padding:4px 0; }
+.mod-tracker .hl-chip{ display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:20px; margin:4px 4px 0 0; background:var(--surface-3); color:var(--text-muted); }
+.mod-tracker .hl-chip.g{ color:var(--green); background:rgba(56,201,138,.12); }
+.mod-tracker .hl-chip.r{ color:var(--red); background:rgba(227,91,61,.12); }
 </style>
 </head>
 <body>
@@ -421,7 +569,9 @@ footer{
       <span id="clock">—</span>
     </div>
     <div class="tabs">
-      <button class="tab active" data-tab="zlyttya">Злиття</button>
+      <button class="tab active" data-tab="hale">Hale</button>
+      <button class="tab" data-tab="zlyttya">Злиття</button>
+      <button class="tab" data-tab="neworders">Нові зліценія</button>
       <button class="tab" data-tab="orders">Заявки</button>
       <button class="tab" data-tab="labels">Етикетки</button>
       <button class="tab" data-tab="settings">Налаштування</button>
@@ -430,10 +580,9 @@ footer{
  
   <main>
     <!-- ======================= ЗЛИТТЯ ======================= -->
-    <section id="view-zlyttya" class="mod-zlyttya active">
+    <section id="view-zlyttya" class="mod-zlyttya">
       <div class="toolbar">
         <button class="btn btn-primary btn-add-machine" id="openAddPanelBtn">+ Добавить машину</button>
-        <button class="btn btn-ghost btn-print" id="btnPrintZlyttya" title="Друк PDF">🖨️</button>
       </div>
       <div id="emptyState" class="empty-state" style="display:none;">
         <div class="big">🪣</div>
@@ -442,11 +591,20 @@ footer{
       <section class="cards" id="cardsWrap"></section>
     </section>
  
+    <!-- ======================= НОВІ ЗЛІЦЕНІЯ (фото → AI → короткі картки) ======================= -->
+    <section id="view-neworders" class="mod-tracker">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="btnAddNewOrder">+ Додати фото зліценій</button>
+        <button class="btn btn-danger" id="btnClearNewOrders">Очистити все</button>
+      </div>
+      <div class="order-cards" id="newOrdersList"></div>
+    </section>
+
     <!-- ======================= ЗАЯВКИ (фото → AI → структуровані картки) ======================= -->
     <section id="view-orders" class="mod-tracker">
       <div class="toolbar">
         <button class="btn btn-primary" id="btnAddOrder">+ Додати фото заявок</button>
-        <button class="btn btn-ghost btn-print" id="btnPrintOrders" title="Друк PDF">🖨️</button>
+        <button class="btn" id="btnPrintOrders">🖨️ Друк</button>
         <button class="btn btn-danger" id="btnClearOrders">Очистити все</button>
       </div>
       <div class="order-cards" id="ordersList"></div>
@@ -456,7 +614,6 @@ footer{
     <section id="view-labels" class="mod-tracker">
       <div class="toolbar">
         <button class="btn btn-primary" id="btnAddLabels">+ Додати етикетки</button>
-        <button class="btn btn-ghost btn-print" id="btnPrintLabels" title="Друк PDF">🖨️</button>
         <button class="btn btn-danger" id="btnClearLabels">Очистити все</button>
       </div>
       <div id="labelsList"></div>
@@ -483,6 +640,19 @@ footer{
       </div>
       <button class="btn btn-danger btn-block" id="btnResetMachines">Скинути список машин до типового</button>
     </section>
+    <!-- ======================= HALE (схеми зал) ======================= -->
+    <section id="view-hale" class="mod-hale active">
+      <div class="hl-sub" id="haleSub"></div>
+      <div class="hl-legend">
+        <span style="--k:#00e5ff"><i></i>S</span>
+        <span style="--k:#ff2bd6"><i></i>J</span>
+        <span style="--k:#b6ff00"><i></i>V</span>
+        <span><i class="dot"></i>у злитті</span>
+      </div>
+      <div class="hl-count" id="haleCount"></div>
+      <div id="haleViews"></div>
+    </section>
+
   </main>
  
   <footer>Дані спільні для всіх, хто відкриває це посилання, і оновлюються автоматично в реальному часі.</footer>
@@ -635,6 +805,33 @@ footer{
   </div>
 </div>
  
+<div class="mod-tracker overlay" id="overlayAddNewOrder">
+  <div class="modal">
+    <h2>Додати нові зліценія<span class="sub">Фото екрана HermesSQL — розпізнавання через AI</span></h2>
+
+    <div class="method-grid">
+      <label class="method-btn" for="anoGallery"><span class="ic">🖼️</span>З галереї (до 10)</label>
+      <label class="method-btn" for="anoCamera"><span class="ic">📷</span>Зробити фото</label>
+    </div>
+    <input type="file" id="anoGallery" accept="image/*" multiple style="display:none;">
+    <input type="file" id="anoCamera" accept="image/*" capture="environment" style="display:none;">
+    <div class="thumbs" id="anoThumbs"></div>
+    <div class="status-line" id="anoStatus"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="anoCancel">Скасувати</button>
+      <button class="btn btn-primary" id="anoRecognize">Розпізнати</button>
+    </div>
+    <div id="anoReviewWrap" style="display:none;">
+      <div class="divider">Знайдені зліценія</div>
+      <div id="anoReviewList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="anoBack">Назад</button>
+        <button class="btn btn-primary" id="anoSaveAll">Зберегти всі</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="mod-tracker overlay" id="overlayAddLabels">
   <div class="modal">
     <h2>Додати етикетки<span class="sub">Коди з коробок / список кодів</span></h2>
@@ -666,6 +863,11 @@ footer{
   </div>
 </div>
  
+<!-- ======================= МОДАЛКА: HALE (інфо по машині) ======================= -->
+<div class="mod-tracker overlay" id="overlayHale">
+  <div class="modal" id="haleModal"></div>
+</div>
+
 <script>
 /* ======================= ЗАГАЛЬНА ІНІЦІАЛІЗАЦІЯ (спільна для обох модулів) ======================= */
 if (window.Telegram && window.Telegram.WebApp) {
@@ -752,6 +954,31 @@ document.querySelectorAll(".tab").forEach(t => {
   let machines = loadCachedMachines();
   let pendingDeleteId = null;
  
+  // Міст для вкладки Hale: віддає картки злиття з обрахунками (тільки читання).
+  window.__zlGet = function () {
+    return machines.map(function (m) {
+      var c = computeMachine(m);
+      return { m: m, c: c, st: stateFor(c.remainingSeconds, c.remainingPieces) };
+    });
+  };
+ 
+  // Міст для вкладки Hale: видалення картки злиття (з підтвердженням у самій панелі Hale).
+  window.__zlDelete = function (id) {
+    const backup = machines;
+    machines = machines.filter(m => String(m.id) !== String(id));
+    saveCachedMachines(machines);
+    render();
+    return deleteMachineOnServer(id).then(function (ok) {
+      if (!ok) {
+        machines = backup;
+        saveCachedMachines(machines);
+        render();
+        alert('Не вдалося видалити на сервері. Перевірте інтернет.');
+      }
+      return ok;
+    });
+  };
+
   function parseDecimal(str) {
     if (typeof str !== 'string') return NaN;
     return parseFloat(str.trim().replace(',', '.'));
@@ -1000,10 +1227,6 @@ document.querySelectorAll(".tab").forEach(t => {
     closeCalc();
   });
  
-  document.getElementById('btnPrintZlyttya').addEventListener('click', function () {
-    printZlyttyaPDF(machines, { computeMachine, fmtNum, fmtDuration, fmtDateTime });
-  });
- 
   function tickClock() {
     document.getElementById('clock').textContent = fmtDateTime(new Date());
   }
@@ -1022,94 +1245,6 @@ document.querySelectorAll(".tab").forEach(t => {
     .on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, function () { syncFromServer(); })
     .subscribe();
 })();
- 
-
-/* ======================= ДРУК PDF: СПІЛЬНИЙ ГЕНЕРАТОР ТАБЛИЦЬ ======================= */
-let _pdfFontCache = null;
-async function loadPdfFonts(){
-  if(_pdfFontCache) return _pdfFontCache;
-  const base = 'https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/';
-  async function get(name){
-    const r = await fetch(base + name);
-    if(!r.ok) throw new Error('font');
-    const buf = await r.arrayBuffer();
-    let bin = '', bytes = new Uint8Array(buf);
-    for(let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000));
-    return btoa(bin);
-  }
-  try{
-    _pdfFontCache = { regular: await get('DejaVuSans.ttf'), bold: await get('DejaVuSans-Bold.ttf') };
-  }catch(e){ _pdfFontCache = { failed: true }; }
-  return _pdfFontCache;
-}
-
-async function buildTablePDF(opts){
-  if(!window.jspdf){ alert('Бібліотека PDF не завантажена. Перевірте інтернет.'); return; }
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: opts.orientation || 'l', unit: 'pt', format: 'a4' });
-  const fonts = await loadPdfFonts();
-  let family = 'helvetica';
-  if(!fonts.failed){
-    doc.addFileToVFS('DejaVuSans.ttf', fonts.regular);
-    doc.addFont('DejaVuSans.ttf', 'DejaVu', 'normal');
-    doc.addFileToVFS('DejaVuSans-Bold.ttf', fonts.bold);
-    doc.addFont('DejaVuSans-Bold.ttf', 'DejaVu', 'bold');
-    family = 'DejaVu';
-  } else {
-    alert('Не вдалося завантажити шрифт з кирилицею — літери в PDF можуть відображатись некоректно. Перевірте інтернет.');
-  }
-  const mx = 20, fs = opts.fontSize || 6.5, lh = fs * 1.25;
-  const pageW = doc.internal.pageSize.getWidth();
-  const pageH = doc.internal.pageSize.getHeight();
-  const colW = opts.colW;
-  // масштабуємо колонки на всю ширину сторінки
-  const total = colW.reduce((a,b)=>a+b,0);
-  const k = (pageW - mx*2) / total;
-  const W = colW.map(w => w*k);
-  let y = 28;
-
-  function pageHeader(first){
-    if(first){
-      doc.setFont(family,'bold'); doc.setFontSize(10);
-      doc.text(opts.title, mx, y);
-      doc.setFont(family,'normal'); doc.setFontSize(7);
-      doc.text(new Date().toLocaleString('uk-UA'), pageW - mx, y, { align:'right' });
-      y += 12;
-    }
-    doc.setFont(family,'bold'); doc.setFontSize(fs);
-    let x = mx;
-    opts.headers.forEach((h,i)=>{ doc.text(h, x, y); x += W[i]; });
-    y += 3; doc.setDrawColor(150); doc.line(mx, y, pageW - mx, y); y += lh;
-    doc.setFont(family,'normal');
-  }
-  pageHeader(true);
-  doc.setFontSize(fs);
-  if(!opts.rows.length){ doc.text('Немає даних.', mx, y); }
-  opts.rows.forEach(row => {
-    const cells = row.map((v,i) => doc.splitTextToSize(String(v==null?'':v), W[i]-3));
-    const h = Math.max(...cells.map(c=>c.length)) * lh;
-    if(y + h > pageH - 22){ doc.addPage(); y = 28; pageHeader(false); doc.setFontSize(fs); }
-    let x = mx;
-    cells.forEach((lines,i)=>{ doc.text(lines, x, y); x += W[i]; });
-    y += h;
-    doc.setDrawColor(225); doc.line(mx, y - lh + 2.5, pageW - mx, y - lh + 2.5 + 0);
-    y += 1.5;
-  });
-  doc.save(opts.filename + '_' + new Date().toISOString().slice(0,10) + '.pdf');
-}
-
-/* ======================= ДРУК PDF: ЗЛИТТЯ ======================= */
-function printZlyttyaPDF(machines, helpers){
-  const rows = machines.map(m => {
-    const c = helpers.computeMachine(m);
-    return [m.machine, helpers.fmtNum(m.total||0), helpers.fmtNum(c.done), helpers.fmtNum(c.remainingPieces),
-      (c.progress*100).toFixed(0)+'%', String(m.cycle||'').replace('.',','), m.palletNum, m.perPallet, m.onCurrent,
-      helpers.fmtDateTime(c.finishDate), m.zlittyaNum!=null?m.zlittyaNum:'', m.etiketkaNum!=null?m.etiketkaNum:''];
-  });
-  buildTablePDF({ title:'Виробництво · Злиття', orientation:'l', fontSize:8, filename:'zlyttya',
-    headers:['Машина','Всього','Зроблено','Залишок','Прогрес','Цикл, с','Палета №','Шт/палета','На пал.','Кінець злиття','Злиття №','Етикетка №'],
-    colW:[55,45,50,45,45,40,48,55,45,95,48,55], rows });
-}
  
 /* ======================= МОДУЛЬ "ТРЕКЕР ЗАЯВОК/ЕТИКЕТОК" ======================= */
 (function(){
@@ -1141,6 +1276,7 @@ function printZlyttyaPDF(machines, helpers){
  
   const state = {
     orders: [],
+    newOrders: [],
     labels: [],
     machines: DEFAULT_MACHINES.slice(),
     apiKeys: loadApiKeys(),
@@ -1148,6 +1284,29 @@ function printZlyttyaPDF(machines, helpers){
     machineListRowId: null,
     batchSize: loadBatchSize(),
     batchMode: loadBatchMode()
+  };
+ 
+  // Міст для вкладки Hale: віддає стан трекера (заявки, нові зліценія, етикетки) - тільки читання.
+  window.__trGet = function () { return state; };
+  // Міст для вкладки Hale: видалення заявки / зліценія / етикетки за id.
+  // Міст для вкладки Hale: перемикач "Етикетку принесено" на заявці.
+  window.__trToggleBrought = async function (id) {
+    const o = state.orders.find(x => String(x.id) === String(id));
+    if (!o) return false;
+    const updated = await updateTrackerRow(o.id, 'order', {
+      date: o.date, machine: o.machine, numerZlecenia: o.numerZlecenia,
+      nrKatalogowy: o.nrKatalogowy, nazwaProduktu: o.nazwaProduktu, labelCode: o.labelCode,
+      uwagiZlecenia: o.uwagiZlecenia, iloscNaZleceniu: o.iloscNaZleceniu, labelBrought: !o.labelBrought
+    });
+    if (!updated) alert('Не вдалося зберегти статус на сервері.');
+    await syncTrackerFromServer();
+    return !!updated;
+  };
+  window.__trDelete = async function (id) {
+    const ok = await deleteTrackerRow(id);
+    if (!ok) alert('Не вдалося видалити на сервері.');
+    await syncTrackerFromServer();
+    return ok;
   };
  
   function saveApiKeys(){ localStorage.setItem(LS_APIKEYS, JSON.stringify(state.apiKeys)); }
@@ -1181,10 +1340,11 @@ function printZlyttyaPDF(machines, helpers){
     if (rows === null) return;
  
     const orderRows = rows.filter(r => r.data && r.data.kind === 'order');
+    const newOrderRows = rows.filter(r => r.data && r.data.kind === 'new_order');
     const labelRows = rows.filter(r => r.data && r.data.kind === 'label');
     const listRows = rows.filter(r => r.data && r.data.kind === 'tracker_machine_list');
  
-    let mappedOrders = orderRows.map(r => ({
+    state.orders = orderRows.map(r => ({
       id: r.id,
       date: r.data.date || "",
       machine: r.data.machine || null,
@@ -1193,22 +1353,18 @@ function printZlyttyaPDF(machines, helpers){
       nazwaProduktu: r.data.nazwaProduktu || "",
       labelCode: r.data.labelCode || "",
       uwagiZlecenia: r.data.uwagiZlecenia || "",
-      iloscNaZleceniu: r.data.iloscNaZleceniu || ""
+      iloscNaZleceniu: r.data.iloscNaZleceniu || "",
+      labelBrought: !!r.data.labelBrought
     }));
-
-    // ---- Дедублікація заявок за Numer zlecenia: лишаємо один найповніший запис, решту видаляємо на сервері ----
-    const dedupResult = dedupeOrdersByNumer(mappedOrders);
-    state.orders = dedupResult.kept;
-    if(dedupResult.toDelete.length || dedupResult.toUpdate.length){
-      // Виконуємо очищення у фоні, не блокуючи рендер поточних даних.
-      Promise.all([
-        ...dedupResult.toDelete.map(id => deleteTrackerRow(id)),
-        ...dedupResult.toUpdate.map(u => updateTrackerRow(u.id, 'order', u.payload))
-      ]).then(() => { /* наступний realtime-івент сам оновить список */ });
-    }
-
+    state.newOrders = newOrderRows.map(r => ({
+      id: r.id,
+      date: r.data.date || "",
+      machine: r.data.machine || null,
+      numerZlecenia: r.data.numerZlecenia || "",
+      createdAt: r.data.createdAt || 0
+    }));
     state.labels = labelRows.map(r => ({
-      id: r.id, raw: r.data.raw, digits: r.data.digits, matchedMachines: []
+      id: r.id, raw: r.data.raw, digits: r.data.digits, matchedMachines: [], brought: false
     }));
  
     if (listRows.length > 0){
@@ -1222,45 +1378,6 @@ function printZlyttyaPDF(machines, helpers){
     }
  
     renderAll();
-  }
-
-  // Групує заявки за Numer zlecenia (непорожнім); для кожної групи з >1 записом
-  // об'єднує поля (беручи найповніші значення) в один запис, інші позначає на видалення.
-  function dedupeOrdersByNumer(orders){
-    const groups = new Map();
-    const noKey = [];
-    orders.forEach(o => {
-      const key = (o.numerZlecenia||'').replace(/\s+/g,'').toUpperCase();
-      if(!key){ noKey.push(o); return; }
-      if(!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(o);
-    });
-    const kept = [];
-    const toDelete = [];
-    const toUpdate = [];
-    groups.forEach((list) => {
-      if(list.length === 1){ kept.push(list[0]); return; }
-      // Найстарший запис лишаємо (найменший id), решту зливаємо в нього.
-      const sorted = list.slice().sort((a,b) => Number(a.id) - Number(b.id));
-      let merged = Object.assign({}, sorted[0]);
-      const fields = ['date','machine','numerZlecenia','nrKatalogowy','nazwaProduktu','labelCode','uwagiZlecenia','iloscNaZleceniu'];
-      sorted.slice(1).forEach(o => {
-        fields.forEach(f => {
-          const a = (merged[f]||'').toString().trim();
-          const b = (o[f]||'').toString().trim();
-          if(!a && b) merged[f] = o[f];
-          else if(a && b && b.length > a.length) merged[f] = o[f];
-        });
-        toDelete.push(o.id);
-      });
-      kept.push(merged);
-      toUpdate.push({ id: merged.id, payload: {
-        date: merged.date, machine: merged.machine, numerZlecenia: merged.numerZlecenia,
-        nrKatalogowy: merged.nrKatalogowy, nazwaProduktu: merged.nazwaProduktu,
-        labelCode: merged.labelCode, uwagiZlecenia: merged.uwagiZlecenia, iloscNaZleceniu: merged.iloscNaZleceniu
-      }});
-    });
-    return { kept: kept.concat(noKey), toDelete, toUpdate };
   }
  
   async function persistMachineList(){
@@ -1327,7 +1444,7 @@ function printZlyttyaPDF(machines, helpers){
   }
  
   function recompute(){
-    state.labels.forEach(l => { l.matchedMachines = []; });
+    state.labels.forEach(l => { l.matchedMachines = []; l.brought = false; });
     state.orders.forEach(o => {
       const d = extractDigits(o.labelCode);
       o.matched = false;
@@ -1336,9 +1453,24 @@ function printZlyttyaPDF(machines, helpers){
           if(l.digits === d){
             o.matched = true;
             if(o.machine && !l.matchedMachines.includes(o.machine)) l.matchedMachines.push(o.machine);
+            if(o.labelBrought) l.brought = true;
           }
         });
       }
+    });
+    // Нові зліценія: шукаємо код етикетки та статус "принесено" за збігом Numer zlecenia з вкладкою "Заявки".
+    state.newOrders.forEach(no => {
+      const num = (no.numerZlecenia || '').trim();
+      const match = num ? state.orders.find(o => (o.numerZlecenia || '').trim() === num) : null;
+      no.labelCode = match ? match.labelCode : "";
+      no.brought = match ? !!match.labelBrought : false;
+      no.ilosc = match ? (match.iloscNaZleceniu || "") : "";
+    });
+    // Заявки: "дата початку" береться з вкладки "Нові зліценія" (за Numer zlecenia); якщо збігу немає - власна дата заявки.
+    state.orders.forEach(o => {
+      const num = (o.numerZlecenia || '').trim();
+      const nm = num ? state.newOrders.find(no => (no.numerZlecenia || '').trim() === num && no.date) : null;
+      o.dateEff = nm ? nm.date : o.date;
     });
   }
  
@@ -1551,18 +1683,16 @@ function printZlyttyaPDF(machines, helpers){
     });
     return merged;
   }
-
-  // Сортування заявок: спочатку ті, що збіглися з етикеткою, всередині групи - за датою початку.
-  function orderSortCompare(a, b){
-    if(a.matched !== b.matched) return a.matched ? -1 : 1;
-    const da = sortableDate(a.date), db = sortableDate(b.date);
-    if(da !== db) return da.localeCompare(db);
-    return 0;
-  }
  
   const ordersList = document.getElementById("ordersList");
   function renderOrders(){
-    const arr = state.orders.slice().sort(orderSortCompare);
+    // Спочатку заявки, для яких вже знайдено співпадіння етикетки,
+    // потім ті, що ще чекають; в межах групи - за датою початку.
+    const arr = state.orders.slice().sort((a,b) => {
+      if (!!a.labelBrought !== !!b.labelBrought) return a.labelBrought ? 1 : -1;
+      if (a.matched !== b.matched) return a.matched ? -1 : 1;
+      return sortableDate(a.dateEff).localeCompare(sortableDate(b.dateEff));
+    });
     if(arr.length === 0){
       ordersList.innerHTML = `<div class="empty">Немає заявок.<br>Натисніть «Додати фото заявок», щоб розпізнати їх з фото екрана.</div>`;
       return;
@@ -1572,18 +1702,61 @@ function printZlyttyaPDF(machines, helpers){
       const cls = o.matched ? "matched" : (missing ? "warn" : "");
       const code = extractDigits(o.labelCode) ? o.labelCode.trim() : (o.labelCode ? o.labelCode : 'код?');
       const mainLine = `${o.machine || 'машина?'}  ${code}`;
+      const badge = o.matched
+        ? `<div class="oc-match">✓ Етикетка знайдена</div>`
+        : `<div class="oc-waiting">⏳ Очікує етикетку</div>`;
       return `
         <div class="order-card ${cls}" data-id="${o.id}" data-kind="order">
-          <div class="oc-date">${o.date ? escapeHtml(o.date) : '&nbsp;'}</div>
           <div class="oc-no">${escapeHtml(o.numerZlecenia || 'без номера')}</div>
           <div class="oc-main">${escapeHtml(mainLine)}</div>
+          <div class="oc-date">${escapeHtml(o.dateEff || 'дата?')}</div>
+          ${badge}
+          <div class="oc-brought-row">
+            <span class="oc-brought-label">Етикетку принесено</span>
+            <div class="oc-brought-switch ${o.labelBrought ? 'on' : ''}" data-action="toggle-brought" data-id="${o.id}"></div>
+          </div>
         </div>`;
     }).join("");
   }
  
+  const newOrdersList = document.getElementById("newOrdersList");
+  function renderNewOrders(){
+    const arr = state.newOrders.slice().sort((a,b) => {
+      if (!!a.brought !== !!b.brought) return a.brought ? 1 : -1;
+      const aMissing = !extractDigits(a.labelCode);
+      const bMissing = !extractDigits(b.labelCode);
+      if (aMissing !== bMissing) return aMissing ? -1 : 1;
+      return sortableDate(a.date).localeCompare(sortableDate(b.date));
+    });
+    if(arr.length === 0){
+      newOrdersList.innerHTML = `<div class="empty">Немає нових зліценій.<br>Натисніть «Додати фото зліценій», щоб розпізнати їх з фото екрана.</div>`;
+      return;
+    }
+    newOrdersList.innerHTML = arr.map(no => {
+      const hasLabel = extractDigits(no.labelCode);
+      const isFresh = no.createdAt && (Date.now() - no.createdAt) < (10 * 60 * 1000);
+      const colorCls = isFresh ? 'fresh-card' : (hasLabel ? '' : 'missing-label');
+      const labelLine = hasLabel
+        ? `<div class="oc-label">${escapeHtml(no.labelCode.trim())}</div>`
+        : `<div class="oc-label oc-label-missing">код етикетки невідомий</div>`;
+      return `
+        <div class="order-card new-zlecenie ${colorCls}" data-id="${no.id}" data-kind="neworder">
+          <div class="oc-no">${escapeHtml(no.numerZlecenia || 'без номера')}</div>
+          <div class="oc-main">${escapeHtml(no.machine || 'машина?')}</div>
+          <div class="oc-date">${escapeHtml(no.date || 'дата?')}</div>
+          ${no.ilosc ? `<div class="oc-ilosc">Ilość: ${escapeHtml(no.ilosc)}</div>` : ''}
+          ${labelLine}
+          <div class="brought-wrap"><div class="brought-dot ${no.brought ? 'on':''}"></div><span>${no.brought ? 'Принесено' : 'Не принесено'}</span></div>
+        </div>`;
+    }).join("");
+  }
+
   const labelsList = document.getElementById("labelsList");
   function renderLabels(){
-    const arr = state.labels.slice().sort((a,b) => a.digits.localeCompare(b.digits));
+    const arr = state.labels.slice().sort((a,b) => {
+      if (!!a.brought !== !!b.brought) return a.brought ? 1 : -1;
+      return a.digits.localeCompare(b.digits);
+    });
     if(arr.length === 0){
       labelsList.innerHTML = `<div class="empty">Список етикеток порожній.<br>Натисніть «Додати етикетки».</div>`;
       return;
@@ -1596,6 +1769,7 @@ function printZlyttyaPDF(machines, helpers){
           <div class="row-main">
             <div class="code-main">${l.raw}</div>
             ${matched ? `<div class="label-matches">${l.matchedMachines.map(m=>`<span class="machine-badge">${m}</span>`).join("")}</div>` : ''}
+            <div class="brought-wrap"><div class="brought-dot ${l.brought ? 'on':''}"></div><span>${l.brought ? 'Принесено' : 'Не принесено'}</span></div>
           </div>
           <div class="row-actions">
             <button class="icon-btn" data-action="delete-label" data-id="${l.id}">✕</button>
@@ -1609,7 +1783,7 @@ function printZlyttyaPDF(machines, helpers){
   }
   function escapeAttr(s){ return String(s||"").replace(/"/g,"&quot;"); }
  
-  function renderAll(){ recompute(); renderOrders(); renderLabels(); renderMachines(); renderApiKeys(); }
+  function renderAll(){ recompute(); renderOrders(); renderNewOrders(); renderLabels(); renderMachines(); renderApiKeys(); }
  
   const machinesListEl = document.getElementById("machinesList");
   function renderMachines(){
@@ -1659,7 +1833,7 @@ function printZlyttyaPDF(machines, helpers){
     if(!o) return;
     editingOrderId = o.id;
     document.getElementById("odSub").textContent = o.matched ? " · знайдено на буфері" : " · очікує етикетки";
-    document.getElementById("odDate").value = o.date || "";
+    document.getElementById("odDate").value = o.dateEff || o.date || "";
     fillMachineSelect(document.getElementById("odMachine"), o.machine);
     document.getElementById("odNumer").value = o.numerZlecenia || "";
     document.getElementById("odKatalogowy").value = o.nrKatalogowy || "";
@@ -1671,6 +1845,7 @@ function printZlyttyaPDF(machines, helpers){
   }
   document.getElementById("odCancel").addEventListener("click", () => overlayOrderDetail.classList.remove("open"));
   document.getElementById("odSave").addEventListener("click", async () => {
+    const existing = state.orders.find(x => String(x.id) === String(editingOrderId));
     const payload = {
       date: document.getElementById("odDate").value.trim(),
       machine: document.getElementById("odMachine").value || null,
@@ -1679,7 +1854,8 @@ function printZlyttyaPDF(machines, helpers){
       nazwaProduktu: document.getElementById("odNazwa").value.trim(),
       labelCode: document.getElementById("odLabel").value.trim(),
       uwagiZlecenia: document.getElementById("odUwagiZlecenia").value.trim(),
-      iloscNaZleceniu: document.getElementById("odIlosc").value.trim()
+      iloscNaZleceniu: document.getElementById("odIlosc").value.trim(),
+      labelBrought: existing ? !!existing.labelBrought : false
     };
     overlayOrderDetail.classList.remove("open");
     const updated = await updateTrackerRow(editingOrderId, 'order', payload);
@@ -1694,11 +1870,44 @@ function printZlyttyaPDF(machines, helpers){
     syncTrackerFromServer();
   });
  
-  ordersList.addEventListener("click", (e) => {
+  ordersList.addEventListener("click", async (e) => {
+    const toggle = e.target.closest("[data-action=toggle-brought]");
+    if(toggle){
+      e.stopPropagation();
+      const o = state.orders.find(x => String(x.id) === String(toggle.dataset.id));
+      if(!o) return;
+      const newVal = !o.labelBrought;
+      toggle.classList.toggle("on", newVal);
+      const updated = await updateTrackerRow(o.id, 'order', {
+        date: o.date, machine: o.machine, numerZlecenia: o.numerZlecenia,
+        nrKatalogowy: o.nrKatalogowy, nazwaProduktu: o.nazwaProduktu, labelCode: o.labelCode,
+        uwagiZlecenia: o.uwagiZlecenia, iloscNaZleceniu: o.iloscNaZleceniu, labelBrought: newVal
+      });
+      if(!updated){ toggle.classList.toggle("on", !newVal); alert('Не вдалося зберегти статус на сервері.'); return; }
+      syncTrackerFromServer();
+      return;
+    }
     const card = e.target.closest(".order-card[data-kind=order]");
     if(card) openOrderDetail(card.dataset.id);
   });
  
+  newOrdersList.addEventListener("click", async (e) => {
+    const card = e.target.closest(".order-card[data-kind=neworder]");
+    if(!card) return;
+    if(confirm("Видалити це зліценіє?")){
+      const ok = await deleteTrackerRow(card.dataset.id);
+      if(!ok) alert('Не вдалося видалити зліценіє на сервері.');
+      syncTrackerFromServer();
+    }
+  });
+
+  document.getElementById("btnClearNewOrders").addEventListener("click", async () => {
+    if(state.newOrders.length===0) return;
+    if(!confirm("Очистити весь список нових зліценій?")) return;
+    await Promise.all(state.newOrders.map(no => deleteTrackerRow(no.id)));
+    syncTrackerFromServer();
+  });
+
   labelsList.addEventListener("click", async (e) => {
     const delBtn = e.target.closest("[data-action=delete-label]");
     if(delBtn){
@@ -1711,6 +1920,74 @@ function printZlyttyaPDF(machines, helpers){
     }
   });
  
+  document.getElementById("btnPrintOrders").addEventListener("click", () => {
+    if(state.orders.length === 0){ alert('Немає заявок для друку.'); return; }
+
+    // Той самий порядок, що й на екрані: знайдені (matched) заявки першими.
+    const arr = state.orders.slice().sort((a,b) => {
+      if (!!a.labelBrought !== !!b.labelBrought) return a.labelBrought ? 1 : -1;
+      if (a.matched !== b.matched) return a.matched ? -1 : 1;
+      return sortableDate(a.dateEff).localeCompare(sortableDate(b.dateEff));
+    });
+
+    // Текст малюємо на canvas і вставляємо як зображення в PDF, бо вбудовані
+    // шрифти jsPDF (helvetica/times/courier) не містять кириличних гліфів.
+    const pxPerMm = 3.7795275591; // ~96dpi
+    const pageWmm = 210, pageHmm = 297;
+    const pageWpx = Math.round(pageWmm * pxPerMm);
+    const pageHpx = Math.round(pageHmm * pxPerMm);
+    const marginPx = Math.round(16 * pxPerMm);
+    const lineH = 24;
+    const blockGap = 16;
+    const fontMain = "700 17px -apple-system, Arial, sans-serif";
+    const fontSub = "400 15px -apple-system, Arial, sans-serif";
+
+    const pages = [];
+    let canvas, ctx, y;
+
+    function startNewPage(){
+      canvas = document.createElement('canvas');
+      canvas.width = pageWpx;
+      canvas.height = pageHpx;
+      ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageWpx, pageHpx);
+      ctx.fillStyle = '#000000';
+      pages.push(canvas);
+      return marginPx;
+    }
+
+    y = startNewPage();
+
+    arr.forEach((o) => {
+      if (y + lineH * 3 + blockGap > pageHpx - marginPx) {
+        y = startNewPage();
+      }
+      const numer = o.numerZlecenia || 'без номера';
+      const dateLine = `ДАТА ПОЧАТКУ: ${o.dateEff || '-'}`;
+      const code = extractDigits(o.labelCode) ? o.labelCode.trim() : (o.labelCode || '-');
+      const machineLine = `${o.machine || 'машина?'} ${code}`;
+
+      ctx.font = fontMain;
+      ctx.fillText(numer, marginPx, y);
+      y += lineH;
+      ctx.font = fontSub;
+      ctx.fillText(dateLine, marginPx, y);
+      y += lineH;
+      ctx.fillText(machineLine, marginPx, y);
+      y += lineH + blockGap;
+    });
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    pages.forEach((pg, i) => {
+      if (i > 0) doc.addPage();
+      doc.addImage(pg.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageWmm, pageHmm);
+    });
+    const stamp = new Date().toISOString().slice(0,10);
+    doc.save(`zayavky_${stamp}.pdf`);
+  });
+
   document.getElementById("btnClearOrders").addEventListener("click", async () => {
     if(state.orders.length===0) return;
     if(!confirm("Очистити весь список заявок?")) return;
@@ -1723,28 +2000,6 @@ function printZlyttyaPDF(machines, helpers){
     await Promise.all(state.labels.map(l => deleteTrackerRow(l.id)));
     syncTrackerFromServer();
   });
-
-  /* ======================= ДРУК PDF: ЗАЯВКИ ======================= */
-  function printOrdersPDF(){
-    const rows = state.orders.slice().sort(orderSortCompare).map(o => [
-      o.date||'', o.machine||'', o.numerZlecenia||'', o.nrKatalogowy||'', o.nazwaProduktu||'',
-      o.labelCode||'', o.uwagiZlecenia||'', o.iloscNaZleceniu||'', o.matched ? 'Знайдено' : 'Очікує'
-    ]);
-    buildTablePDF({ title:'Виробництво · Заявки', orientation:'l', fontSize:6.5, filename:'zayavky',
-      headers:['Дата початку','Машина','Numer zlecenia','Nr katalogowy','Nazwa','Етикетка','Uwagi zlecenia','Ilość','Статус'],
-      colW:[45,40,85,80,200,55,140,35,45], rows });
-  }
-  document.getElementById('btnPrintOrders').addEventListener('click', printOrdersPDF);
-
-  /* ======================= ДРУК PDF: ЕТИКЕТКИ ======================= */
-  function printLabelsPDF(){
-    const rows = state.labels.slice().sort((a,b) => a.digits.localeCompare(b.digits)).map(l => [
-      l.raw||'', (l.matchedMachines||[]).length ? 'Знайдено' : 'Не знайдено', (l.matchedMachines||[]).join(', ')
-    ]);
-    buildTablePDF({ title:'Виробництво · Етикетки', orientation:'p', fontSize:7, filename:'etyketky',
-      headers:['Код','Статус','Машини'], colW:[80,80,300], rows });
-  }
-  document.getElementById('btnPrintLabels').addEventListener('click', printLabelsPDF);
  
   const overlayAddOrder = document.getElementById("overlayAddOrder");
   const aoThumbs = document.getElementById("aoThumbs");
@@ -1866,16 +2121,25 @@ function printZlyttyaPDF(machines, helpers){
     aoStatus.textContent = `Знайдено заявок: ${rawResults.length}` + (skipped > 0 ? ` (пропущено ${skipped} без номера етикетки)` : '');
     aoStatus.className = "status-line ok";
  
-    aoReviewData = rawResults.map(rec => ({
-      date: rec.data_rozpoczecia || "",
-      machine: guessMachine(extractMachineCode(rec.maszyna_forma)),
-      numerZlecenia: rec.numer_zlecenia || "",
-      nrKatalogowy: rec.nr_katalogowy || "",
-      nazwaProduktu: rec.nazwa_produktu || "",
-      labelCode: rec.uwagi_zamowienia || "",
-      uwagiZlecenia: rec.uwagi_zlecenia || "",
-      iloscNaZleceniu: rec.ilosc_na_zleceniu || ""
-    }));
+    aoReviewData = rawResults.map(rec => {
+      let machine = guessMachine(extractMachineCode(rec.maszyna_forma));
+      if(!machine && rec.numer_zlecenia){
+        // Машину не розпізнано з фото заявки - шукаємо збіг за Numer zlecenia у вкладці "Нові зліценія".
+        const num = rec.numer_zlecenia.trim();
+        const match = state.newOrders.find(no => (no.numerZlecenia || '').trim() === num && no.machine);
+        if(match) machine = match.machine;
+      }
+      return {
+        date: rec.data_rozpoczecia || "",
+        machine: machine,
+        numerZlecenia: rec.numer_zlecenia || "",
+        nrKatalogowy: rec.nr_katalogowy || "",
+        nazwaProduktu: rec.nazwa_produktu || "",
+        labelCode: rec.uwagi_zamowienia || "",
+        uwagiZlecenia: rec.uwagi_zlecenia || "",
+        iloscNaZleceniu: rec.ilosc_na_zleceniu || ""
+      };
+    });
     renderAoReview();
   });
  
@@ -1911,12 +2175,20 @@ function printZlyttyaPDF(machines, helpers){
  
   document.getElementById("aoSaveAll").addEventListener("click", async () => {
     const cards = document.querySelectorAll("#aoReviewList .review-card");
+    // Заявка з таким самим "Numer zlecenia" вже є в базі - не створюємо дубль.
+    const existingNumbers = new Set(
+      state.orders.map(o => (o.numerZlecenia || '').trim()).filter(Boolean)
+    );
     const inserts = [];
+    let duplicates = 0;
     cards.forEach((card) => {
+      const numer = card.querySelector(".rc-numer").value.trim();
+      if (numer && existingNumbers.has(numer)) { duplicates++; return; }
+      if (numer) existingNumbers.add(numer);
       inserts.push(insertTrackerRow('order', {
         date: card.querySelector(".rc-date").value.trim(),
         machine: card.querySelector(".rc-machine").value || null,
-        numerZlecenia: card.querySelector(".rc-numer").value.trim(),
+        numerZlecenia: numer,
         nrKatalogowy: card.querySelector(".rc-katalogowy").value.trim(),
         nazwaProduktu: card.querySelector(".rc-nazwa").value.trim(),
         labelCode: card.querySelector(".rc-label").value.trim(),
@@ -1927,9 +2199,160 @@ function printZlyttyaPDF(machines, helpers){
     const results = await Promise.all(inserts);
     overlayAddOrder.classList.remove("open");
     if(results.some(r => !r)) alert('Частину заявок не вдалося зберегти на сервері.');
+    if(duplicates > 0) alert(`Пропущено як дублікати (за номером замовлення): ${duplicates}`);
     syncTrackerFromServer();
   });
  
+  const overlayAddNewOrder = document.getElementById("overlayAddNewOrder");
+  const anoThumbs = document.getElementById("anoThumbs");
+  const anoStatus = document.getElementById("anoStatus");
+  const ANO_MAX_FILES = 10;
+  let anoFiles = [];
+  let anoReviewData = [];
+
+  function resetAddNewOrderModal(){
+    anoFiles = [];
+    anoThumbs.innerHTML = "";
+    anoThumbs.style.display = "flex";
+    anoStatus.textContent = "";
+    anoStatus.className = "status-line";
+    document.getElementById("anoReviewWrap").style.display = "none";
+    document.querySelector("#overlayAddNewOrder .modal-actions").style.display = "flex";
+    document.querySelector("#overlayAddNewOrder .method-grid").style.display = "flex";
+  }
+
+  document.getElementById("btnAddNewOrder").addEventListener("click", () => {
+    resetAddNewOrderModal();
+    overlayAddNewOrder.classList.add("open");
+  });
+  document.getElementById("anoCancel").addEventListener("click", () => overlayAddNewOrder.classList.remove("open"));
+
+  function addAnoFiles(fileList){
+    const incoming = Array.from(fileList);
+    const room = ANO_MAX_FILES - anoFiles.length;
+    if(room <= 0){
+      alert(`Максимум ${ANO_MAX_FILES} фото за раз.`);
+      return;
+    }
+    const toAdd = incoming.slice(0, room);
+    if(incoming.length > toAdd.length){
+      alert(`Максимум ${ANO_MAX_FILES} фото за раз. Додано перші ${toAdd.length}.`);
+    }
+    toAdd.forEach(f => { anoFiles.push(f); addThumb(anoThumbs, f, anoFiles); });
+  }
+
+  document.getElementById("anoGallery").addEventListener("change", (e) => {
+    addAnoFiles(e.target.files);
+    e.target.value = "";
+  });
+  document.getElementById("anoCamera").addEventListener("change", (e) => {
+    addAnoFiles(e.target.files);
+    e.target.value = "";
+  });
+
+  document.getElementById("anoRecognize").addEventListener("click", async () => {
+    if(anoFiles.length === 0){
+      anoStatus.textContent = "Додайте хоча б одне фото.";
+      anoStatus.className = "status-line err";
+      return;
+    }
+    const btn = document.getElementById("anoRecognize");
+    btn.disabled = true;
+    anoStatus.textContent = "Розпізнавання...";
+    anoStatus.className = "status-line";
+
+    let rawResults = [];
+    let skipped = 0;
+
+    try{
+      const combined = await buildCollage(anoFiles);
+      const records = await callGeminiStructured(combined.base64, combined.mime);
+      records.forEach(rec => {
+        const clean = {};
+        ORDER_FIELD_SCHEMA.forEach(k => clean[k] = (rec[k]!==undefined && rec[k]!==null) ? String(rec[k]).trim() : '');
+        if(!clean.numer_zlecenia){ skipped++; return; }
+        const idx = rawResults.findIndex(r => r.numer_zlecenia && r.numer_zlecenia === clean.numer_zlecenia);
+        if(idx >= 0) rawResults[idx] = mergeOrderRecord(rawResults[idx], clean);
+        else rawResults.push(clean);
+      });
+    }catch(err){
+      btn.disabled = false;
+      anoStatus.textContent = "Помилка: " + err.message;
+      anoStatus.className = "status-line err";
+      return;
+    }
+
+    btn.disabled = false;
+
+    if(rawResults.length === 0){
+      anoStatus.textContent = skipped > 0
+        ? `Не знайдено жодного зліценія з номером (пропущено ${skipped}).`
+        : "Зліценій не знайдено. Перевірте фото та спробуйте ще раз.";
+      anoStatus.className = "status-line err";
+      return;
+    }
+
+    anoStatus.textContent = `Знайдено зліценій: ${rawResults.length}` + (skipped > 0 ? ` (пропущено ${skipped} без номера)` : '');
+    anoStatus.className = "status-line ok";
+
+    anoReviewData = rawResults.map(rec => ({
+      date: rec.data_rozpoczecia || "",
+      machine: guessMachine(extractMachineCode(rec.maszyna_forma)),
+      numerZlecenia: rec.numer_zlecenia || ""
+    }));
+    renderAnoReview();
+  });
+
+  function renderAnoReview(){
+    document.getElementById("anoReviewWrap").style.display = "block";
+    document.querySelector("#overlayAddNewOrder .modal-actions").style.display = "none";
+    document.querySelector("#overlayAddNewOrder .method-grid").style.display = "none";
+    anoThumbs.style.display = "none";
+
+    const wrap = document.getElementById("anoReviewList");
+    wrap.innerHTML = anoReviewData.map((no, i) => `
+      <div class="review-card" data-idx="${i}">
+        <div class="rc-head"><span>Зліценіє ${i+1}</span></div>
+        <div class="row2">
+          <div class="field"><label>Дата початку</label><input type="text" class="rc-date" value="${escapeAttr(no.date)}"></div>
+          <div class="field"><label>Машина</label><select class="rc-machine"></select></div>
+        </div>
+        <div class="field"><label>Numer zlecenia</label><input type="text" class="rc-numer" value="${escapeAttr(no.numerZlecenia)}"></div>
+      </div>
+    `).join("");
+    wrap.querySelectorAll(".review-card").forEach((card, i) => {
+      fillMachineSelect(card.querySelector(".rc-machine"), anoReviewData[i].machine);
+    });
+  }
+
+  document.getElementById("anoBack").addEventListener("click", () => resetAddNewOrderModal());
+
+  document.getElementById("anoSaveAll").addEventListener("click", async () => {
+    const cards = document.querySelectorAll("#anoReviewList .review-card");
+    // Зліценіе з таким самим "Numer zlecenia" вже є в цій вкладці - не створюємо дубль.
+    const existingNumbers = new Set(
+      state.newOrders.map(no => (no.numerZlecenia || '').trim()).filter(Boolean)
+    );
+    const inserts = [];
+    let duplicates = 0;
+    cards.forEach((card) => {
+      const numer = card.querySelector(".rc-numer").value.trim();
+      if (numer && existingNumbers.has(numer)) { duplicates++; return; }
+      if (numer) existingNumbers.add(numer);
+      inserts.push(insertTrackerRow('new_order', {
+        date: card.querySelector(".rc-date").value.trim(),
+        machine: card.querySelector(".rc-machine").value || null,
+        numerZlecenia: numer,
+        createdAt: Date.now()
+      }));
+    });
+    const results = await Promise.all(inserts);
+    overlayAddNewOrder.classList.remove("open");
+    if(results.some(r => !r)) alert('Частину зліценій не вдалося зберегти на сервері.');
+    if(duplicates > 0) alert(`Пропущено як дублікати (за номером зліценія): ${duplicates}`);
+    syncTrackerFromServer();
+  });
+
   const overlayAddLabels = document.getElementById("overlayAddLabels");
   const alThumbs = document.getElementById("alThumbs");
   const alStatus = document.getElementById("alStatus");
@@ -2035,10 +2458,344 @@ function printZlyttyaPDF(machines, helpers){
  
   // ---------- INIT ----------
   syncTrackerFromServer();
+  setInterval(renderNewOrders, 30000);
   sb.channel('tracker-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, function () { syncTrackerFromServer(); })
     .subscribe();
 })();
+</script>
+
+<script>
+/* ======================= МОДУЛЬ "HALE" ======================= */
+(function () {
+  "use strict";
+
+  // Координати відповідають плану цехів. m: [назва, x, y, w, h, поворот?]
+  const DATA = {
+    Nowa: {
+      viewBox: [20, 215, 780, 860], font: 31, titleFont: 32,
+      frames: [
+        "M35 230 H642 V522 H35 Z",
+        "M35 522 H648 V553 H780 V660 H35 Z",
+        "M35 660 H780 V850 C780 960 730 1030 560 1060 C380 1085 120 1070 45 990 Z"
+      ],
+      walls: [],
+      titles: [["HALA 1", 122, 452], ["HALA 2", 722, 597], ["HALA 2a", 357, 778]],
+      m: [
+        ["S-110", 67, 248, 62, 135], ["J-126", 162, 247, 65, 133], ["S-99", 259, 250, 65, 133],
+        ["S-111", 451, 250, 62, 133], ["J-129", 547, 250, 62, 133],
+        ["S-113", 219, 453, 128, 55], ["J-121", 382, 453, 126, 55],
+        ["S-107", 72, 594, 128, 52],
+        ["J-115", 241, 557, 128, 55, -62], ["J-122", 316, 553, 128, 55, -62],
+        ["J-116", 391, 551, 128, 55, -62], ["J-125", 476, 556, 128, 55, -62],
+        ["J-117", 75, 674, 126, 56], ["S-103", 295, 680, 124, 54],
+        ["J-118", 447, 678, 126, 54], ["S-102", 622, 680, 126, 54],
+        ["J-130", 77, 781, 124, 56], ["S-109", 449, 776, 124, 54], ["J-119", 622, 775, 124, 54]
+      ]
+    },
+    Stara: {
+      viewBox: [1135, 225, 1010, 460], font: 29, titleFont: 32,
+      frames: [
+        "M1143 232 H1517 V596 H1143 Z",
+        "M1517 232 H1960 V596 H1517 Z",
+        "M1960 232 H2138 V596 H1960 Z"
+      ],
+      walls: [
+        "M1430 235 V415", "M1567 505 V596", "M1567 505 H1960",
+        "M1657 505 V596", "M1810 505 V596", "M1903 505 V596",
+        "M1520 290 H1560 V335 H1530"
+      ],
+      titles: [["HALA 7a", 1213, 515], ["HALA 7b", 1697, 448], ["HALA 7c", 2048, 645]],
+      m: [
+        ["S-63", 1247, 272, 130, 55, 30], ["S-104", 1247, 377, 130, 55, 30],
+        ["S-108", 1682, 285, 45, 98], ["V-85", 1754, 245, 45, 135],
+        ["S-98", 1827, 246, 45, 135], ["S-101", 1899, 250, 45, 132],
+        ["S-100", 1817, 447, 128, 45],
+        ["V-93", 1978, 250, 42, 115], ["V-71", 2082, 250, 40, 100],
+        ["V-95", 2017, 398, 103, 48], ["V-94", 2017, 455, 103, 34],
+        ["V-80", 2017, 499, 103, 34], ["V-79", 2017, 543, 103, 34]
+      ]
+    },
+    Nisky: {
+      viewBox: [25, 1070, 1260, 400], font: 36, titleFont: 38,
+      frames: ["M35 1458 V1218 L155 1082 H1267 V1458 Z"],
+      walls: ["M208 1118 H368 V1228 H208 Z", "M438 1112 H586 V1220 H438 Z", "M205 1228 V1455"],
+      titles: [["HALA 4", 695, 1135]],
+      m: [
+        ["S-105", 220, 1280, 75, 160], ["S-114", 302, 1278, 75, 160],
+        ["S-112", 385, 1275, 75, 160], ["J-127", 465, 1273, 75, 160],
+        ["S-97", 547, 1272, 75, 160], ["S-96", 628, 1270, 75, 160],
+        ["J-120", 710, 1267, 75, 160], ["S-131", 790, 1205, 73, 215],
+        ["S-128", 951, 1198, 70, 215], ["S-106", 1030, 1235, 70, 215],
+        ["J-124", 1110, 1195, 70, 215], ["S-123", 1190, 1192, 70, 215]
+      ]
+    }
+  };
+
+  // "S-110", "S110W", "S 110P" -> "S110": єдиний ключ для зв'язку схеми з даними вкладок.
+  function keyOf(s) {
+    const m = String(s || "").match(/([A-Za-z])\s*-?\s*(\d{2,4})/);
+    return m ? (m[1] + m[2]).toUpperCase() : null;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmtDur(sec) {
+    if (sec <= 0) return "00:00:00";
+    const s = Math.floor(sec), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
+          mi = Math.floor((s % 3600) / 60), se = s % 60;
+    return (d > 0 ? d + "д " : "") + pad(h) + ":" + pad(mi) + ":" + pad(se);
+  }
+  function fmtDT(d) {
+    return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  const nf = new Intl.NumberFormat("ru-RU");
+
+  function build(d) {
+    let out = "";
+    d.frames.forEach(p => out += `<path class="hl-frame" d="${p}"/>`);
+    d.walls.forEach(p => out += `<path class="hl-wall" d="${p}"/>`);
+    d.titles.forEach(([t, x, y]) => out += `<text class="hl-title" style="font-size:${d.titleFont}px" x="${x}" y="${y}">${t}</text>`);
+    d.m.forEach(([n, x, y, w, h, r]) => {
+      const cx = x + w / 2, cy = y + h / 2;
+      const vertical = h > w * 1.3;
+      const fs = Math.min(d.font, (vertical ? w : h) * 0.72);
+      const tf = vertical ? ` transform="rotate(-90 ${cx} ${cy})"` : "";
+      const g = r ? ` transform="rotate(${r} ${cx} ${cy})"` : "";
+      out += `<g class="hl-m ${n[0]}" data-key="${keyOf(n)}" data-name="${n}"${g}>`
+           + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>`
+           + `<text${tf} x="${cx}" y="${cy + 1}" style="font-size:${fs}px">${n}</text>`
+           + `<circle class="hl-dot" cx="${x + w - 10}" cy="${y + 10}" r="6.5"/></g>`;
+    });
+    const [vx, vy, vw, vh] = d.viewBox;
+    return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Схема зал">${out}</svg>`;
+  }
+
+  const sub = document.getElementById("haleSub");
+  const views = document.getElementById("haleViews");
+  Object.keys(DATA).forEach((name, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.dataset.v = name;
+    if (i === 0) b.classList.add("active");
+    sub.appendChild(b);
+    const v = document.createElement("div");
+    v.className = "hl-view" + (i === 0 ? " active" : "");
+    v.dataset.v = name;
+    v.innerHTML = build(DATA[name]);
+    views.appendChild(v);
+  });
+  sub.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    sub.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+    views.querySelectorAll(".hl-view").forEach(x => x.classList.toggle("active", x.dataset.v === b.dataset.v));
+  });
+
+  // ---------- Зелений індикатор: машина зараз у вкладці "Злиття" (є незавершена картка) ----------
+  function activeKeys() {
+    const zl = window.__zlGet ? window.__zlGet() : [];
+    const set = new Set();
+    zl.forEach(x => { if (x.c.remainingPieces > 0) set.add(keyOf(x.m.machine)); });
+    return set;
+  }
+  function updateLive() {
+    const act = activeKeys();
+    const st = window.__trGet ? window.__trGet() : { orders: [], newOrders: [], labels: [] };
+    const zl = window.__zlGet ? window.__zlGet() : [];
+    const info = new Set();
+    zl.forEach(x => info.add(keyOf(x.m.machine)));
+    st.newOrders.forEach(o => info.add(keyOf(o.machine)));
+    st.orders.forEach(o => info.add(keyOf(o.machine)));
+    st.labels.forEach(l => (l.matchedMachines || []).forEach(mm => info.add(keyOf(mm))));
+    const inProgress = new Set();
+    st.newOrders.forEach(o => { const k = keyOf(o.machine); if (k) inProgress.add(k); });
+    views.querySelectorAll(".hl-m").forEach(g => {
+      g.classList.toggle("live", act.has(g.dataset.key));
+      g.classList.toggle("has-info", info.has(g.dataset.key));
+      g.classList.toggle("working", inProgress.has(g.dataset.key));
+    });
+    const c = document.getElementById("haleCount");
+    if (c) c.textContent = "Машин у ході: " + inProgress.size;
+  }
+
+  // ---------- Панель з усією інформацією по машині ----------
+  const overlay = document.getElementById("overlayHale");
+  const modal = document.getElementById("haleModal");
+  let openKey = null, openName = "", lastHtml = "";
+
+  // Сортування за датою початку: майбутні/сьогоднішні зростаюче, минулі - в кінець, без дати - в самий кінець.
+  function dateVal(str) {
+    const m = String(str || "").trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : null;
+  }
+  function todayStart() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function isPast(str) { const v = dateVal(str); return v !== null && v < todayStart(); }
+  function sortByDate(arr, get) {
+    const t = todayStart();
+    const rank = x => { const v = dateVal(get(x)); return v === null ? [2, 0] : (v >= t ? [0, v] : [1, -v]); };
+    return arr.slice().sort((a, b) => { const ra = rank(a), rb = rank(b); return (ra[0] - rb[0]) || (ra[1] - rb[1]); });
+  }
+  const expanded = new Set();
+
+  function delBtn(kind, id) {
+    return `<div class="hl-xrow"><button class="hl-x" data-act="del" data-kind="${kind}" data-id="${esc(id)}" type="button" title="Видалити">✕</button></div>`;
+  }
+  function kv(k, v) {
+    if (v === "" || v == null) return "";
+    return `<div class="hl-kv"><span>${k}</span><span>${esc(v)}</span></div>`;
+  }
+
+  function renderInfo() {
+    if (!openKey) return;
+    const zl = (window.__zlGet ? window.__zlGet() : []).filter(x => keyOf(x.m.machine) === openKey);
+    const st = window.__trGet ? window.__trGet() : { orders: [], newOrders: [], labels: [] };
+    const newOrders = st.newOrders.filter(o => keyOf(o.machine) === openKey);
+    const orders = st.orders.filter(o => keyOf(o.machine) === openKey);
+    const labels = st.labels.filter(l => (l.matchedMachines || []).some(mm => keyOf(mm) === openKey));
+    const live = zl.some(x => x.c.remainingPieces > 0);
+    const stLabel = { done: "Готово", danger: "Терміново", warn: "Скоро", ok: "В роботі" };
+
+    let h = `<div class="hl-head"><h2>${esc(openName)}</h2>${live ? '<span class="hl-live">У ЗЛИТТІ</span>' : ''}
+      <button class="hl-close" data-act="close" type="button">✕</button></div>`;
+
+    // Злиття
+    h += `<div class="hl-sec"><div class="hl-sec-title"><span>Злиття</span><span>${zl.length}</span></div>`;
+    if (!zl.length) h += `<div class="hl-empty">Немає активних карток злиття.</div>`;
+    zl.forEach(x => {
+      const m = x.m, c = x.c;
+      h += `<div class="hl-item zl">
+        <div class="hl-big">${fmtDur(c.remainingSeconds)}</div>
+        ${kv("Статус", stLabel[x.st])}
+        ${kv("Лишилось шт", nf.format(c.remainingPieces))}
+        ${kv("Зроблено / всього", nf.format(c.done) + " / " + nf.format(m.total))}
+        ${kv("Кінець злиття", fmtDT(c.finishDate))}
+        ${kv("Незаконч. палета", "№" + m.palletNum + " · " + m.onCurrent + "/" + m.perPallet + " шт")}
+        ${kv("Цикл", String(m.cycle).replace(".", ",") + " с")}
+        ${kv("Злиття №", m.zlittyaNum)}
+        ${kv("Етикетка №", m.etiketkaNum)}
+        ${delBtn("zl", m.id)}
+      </div>`;
+    });
+    h += `</div>`;
+
+    // Нові зліценія (заявка показується тільки при натисканні на конкретне зліценіє)
+    const numOf = x => (x.numerZlecenia || "").trim();
+    const orderFor = no => { const n = numOf(no); return n ? st.orders.find(o => numOf(o) === n) : null; };
+    const sortedNo = sortByDate(newOrders, o => o.date);
+    h += `<div class="hl-sec"><div class="hl-sec-title"><span>Нові зліценія</span><span>${newOrders.length}</span></div>`;
+    if (!newOrders.length) h += `<div class="hl-empty">Немає.</div>`;
+    sortedNo.forEach(o => {
+      const ord = orderFor(o);
+      const open = expanded.has(String(o.id));
+      const code = o.labelCode && o.labelCode.trim();
+      h += `<div class="hl-card ${isPast(o.date) ? 'past' : ''}" data-id="${esc(o.id)}">
+        <div class="hl-card-head"><span class="hl-num">${esc(o.numerZlecenia || "без номера")}</span>
+          ${isPast(o.date) ? '<span class="hl-chip r hl-overdue">ПРОСТРОЧЕНО</span>' : ''}
+          <button class="hl-x" data-act="del" data-kind="no" data-id="${esc(o.id)}" type="button" title="Видалити">✕</button></div>
+        ${kv("Дата початку", o.date)}
+        ${kv("Ilość na zleceniu", o.ilosc)}
+        <div class="hl-kv"><span>Код етикетки</span>${code ? `<span class="hl-label">${esc(code)}</span>` : `<span>невідомий</span>`}</div>
+        <div class="hl-brought"><span>Етикетку принесено</span>
+          <div class="oc-brought-switch ${ord && ord.labelBrought ? 'on' : ''} ${ord ? '' : 'dis'}" data-act="brought" data-oid="${ord ? esc(ord.id) : ''}"></div></div>`;
+      if (!open) {
+        h += `<div class="hl-hint">Натисніть, щоб побачити заявку</div>`;
+      } else if (ord) {
+        h += `<div class="hl-detail">
+          ${kv("Дата початку", ord.dateEff || ord.date)}
+          ${kv("Numer katalogowy", ord.nrKatalogowy)}
+          ${kv("Nazwa", ord.nazwaProduktu)}
+          ${kv("Uwagi do zlecenia", ord.uwagiZlecenia)}
+          ${kv("Ilość", ord.iloscNaZleceniu)}
+          <span class="hl-chip ${ord.matched ? 'g' : 'r'}">${ord.matched ? "Етикетка знайдена" : "Очікує етикетку"}</span>
+          ${delBtn("ord", ord.id)}
+        </div>`;
+      } else {
+        h += `<div class="hl-detail"><div class="hl-empty">Заявку з таким номером ще не додано.</div></div>`;
+      }
+      h += `</div>`;
+    });
+    h += `</div>`;
+
+    // Заявки цієї машини, які не прив'язані до її зліценій
+    const myNums = new Set(newOrders.map(numOf).filter(Boolean));
+    const loose = sortByDate(orders.filter(o => !myNums.has(numOf(o))), o => o.dateEff || o.date);
+    if (loose.length) {
+      h += `<div class="hl-sec"><div class="hl-sec-title"><span>Заявки без зліценія</span><span>${loose.length}</span></div>`;
+      loose.forEach(o => {
+        h += `<div class="hl-item ${o.matched ? 'ok' : ''}">
+          ${kv("Numer zlecenia", o.numerZlecenia)}
+          ${kv("Дата початку", o.dateEff || o.date)}
+          ${kv("Numer katalogowy", o.nrKatalogowy)}
+          ${kv("Nazwa", o.nazwaProduktu)}
+          ${kv("Код етикетки", o.labelCode)}
+          ${kv("Uwagi do zlecenia", o.uwagiZlecenia)}
+          ${kv("Ilość", o.iloscNaZleceniu)}
+          <span class="hl-chip ${o.matched ? 'g' : 'r'}">${o.matched ? "Етикетка знайдена" : "Очікує етикетку"}</span>
+          <span class="hl-chip ${o.labelBrought ? 'g' : ''}">${o.labelBrought ? "Принесено" : "Не принесено"}</span>
+          ${delBtn("ord", o.id)}
+        </div>`;
+      });
+      h += `</div>`;
+    }
+
+    // Етикетки
+    h += `<div class="hl-sec"><div class="hl-sec-title"><span>Етикетки</span><span>${labels.length}</span></div>`;
+    if (!labels.length) h += `<div class="hl-empty">Немає знайдених етикеток.</div>`;
+    labels.forEach(l => {
+      h += `<div class="hl-item lb">${kv("Код", l.raw)}
+        <span class="hl-chip ${l.brought ? 'g' : ''}">${l.brought ? "Принесено" : "Не принесено"}</span>
+        ${delBtn("lb", l.id)}</div>`;
+    });
+    h += `</div>`;
+
+    if (h !== lastHtml) { modal.innerHTML = h; lastHtml = h; }
+  }
+
+  function openInfo(key, name) {
+    openKey = key; openName = name; lastHtml = "";
+    renderInfo();
+    modal.scrollTop = 0;
+    overlay.classList.add("open");
+  }
+  function closeInfo() { openKey = null; overlay.classList.remove("open"); }
+
+  views.addEventListener("click", (e) => {
+    const g = e.target.closest(".hl-m");
+    if (g) openInfo(g.dataset.key, g.dataset.name);
+  });
+  overlay.addEventListener("click", async (e) => {
+    if (e.target === overlay || e.target.closest("[data-act=close]")) { closeInfo(); return; }
+    const sw = e.target.closest("[data-act=brought]");
+    if (sw) {
+      if (!sw.dataset.oid) return;
+      sw.classList.toggle("on");
+      await window.__trToggleBrought(sw.dataset.oid);
+      lastHtml = ""; renderInfo();
+      return;
+    }
+    const b = e.target.closest("[data-act=del]");
+    if (b) {
+      const names = { zl: "картку злиття", no: "зліценіє", ord: "заявку", lb: "етикетку" };
+      if (!confirm("Видалити " + names[b.dataset.kind] + "? Запис зникне і у відповідній вкладці.")) return;
+      const id = b.dataset.id;
+      if (b.dataset.kind === "zl") await window.__zlDelete(id);
+      else await window.__trDelete(id);
+      lastHtml = ""; renderInfo(); updateLive();
+      return;
+    }
+    const card = e.target.closest(".hl-card");
+    if (card && !e.target.closest(".hl-detail")) {
+      const id = card.dataset.id;
+      if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      lastHtml = ""; renderInfo();
+    }
+  });
+
+  setInterval(function () { updateLive(); if (openKey) renderInfo(); }, 1000);
+  updateLive();
+})();
+
 </script>
 </body>
 </html>
