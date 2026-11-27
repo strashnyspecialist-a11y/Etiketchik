@@ -379,6 +379,17 @@ footer{
 .mod-tracker .machine-chip button{ background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:13px; }
 .mod-tracker .machine-wrap{ display:flex; flex-wrap:wrap; }
 .mod-tracker .hint{ font-size:11.5px; color:var(--text-dim); margin-top:6px; line-height:1.5; }
+
+/* ---- Вибір моделі Gemini (Налаштування) ---- */
+.mod-tracker .model-box{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; }
+.mod-tracker .model-current{ font-family:var(--mono); font-size:12.5px; color:var(--amber); margin-bottom:10px; word-break:break-all; }
+.mod-tracker .model-current span{ color:var(--text-dim); font-family:var(--sans); }
+.mod-tracker .model-actions{ display:flex; gap:8px; margin-top:8px; }
+.mod-tracker .model-actions .btn{ flex:1; padding:9px 8px; font-size:12.5px; }
+.mod-tracker .model-box input[type=text]{
+  width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  padding:10px 11px; border-radius:8px; font-size:13px; font-family:var(--mono); margin-top:8px;
+}
  
 /* ---- NEW: фото-заявки (додано разом з інтеграцією інструмента розпізнавання) ---- */
 .mod-tracker .opt-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
@@ -446,11 +457,13 @@ footer{
 .mod-tracker .order-card.new-zlecenie .oc-label.oc-label-missing{ color:var(--text-dim); font-weight:400; }
 .mod-tracker .order-card.new-zlecenie .brought-wrap{ display:flex; align-items:center; gap:5px; margin-top:6px; }
 .mod-tracker .order-card.new-zlecenie .brought-wrap span{ font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
-/* Картки без коду етикетки - підсвічені зеленим, щоб було видно, що очікують етикетку */
-.mod-tracker .order-card.new-zlecenie.missing-label{ border-left-color:var(--green); }
-.mod-tracker .order-card.new-zlecenie.missing-label .oc-no{ color:var(--green); }
-.mod-tracker .order-card.new-zlecenie.missing-label .oc-main{ color:var(--green); }
-.mod-tracker .order-card.new-zlecenie.missing-label .oc-date{ color:var(--green); }
+/* Картки без коду етикетки - червоний шрифт (і вони першими в списку) */
+.mod-tracker .order-card.new-zlecenie.missing-label{ border-left-color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-no{ color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-main{ color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-date{ color:var(--red); }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-label.oc-label-missing{ color:var(--red); font-weight:700; }
+.mod-tracker .order-card.new-zlecenie.missing-label .oc-ilosc{ color:var(--red) !important; }
 /* Щойно додані картки (перші 10 хв) - підсвічені червоним, щоб було видно свіжі надходження */
 .mod-tracker .order-card.new-zlecenie.fresh-card{ border-left-color:var(--red); }
 .mod-tracker .order-card.new-zlecenie.fresh-card .oc-no{ color:var(--red); }
@@ -557,9 +570,117 @@ footer{
 .mod-tracker .hl-chip{ display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:20px; margin:4px 4px 0 0; background:var(--surface-3); color:var(--text-muted); }
 .mod-tracker .hl-chip.g{ color:var(--green); background:rgba(56,201,138,.12); }
 .mod-tracker .hl-chip.r{ color:var(--red); background:rgba(227,91,61,.12); }
+
+/* ======================= ВХІД: КОРИСТУВАЧ / АДМІН ======================= */
+body:not(.authed) .app{ visibility:hidden; }
+#loginGate{
+  position:fixed; inset:0; z-index:1000; background:var(--bg);
+  display:flex; align-items:center; justify-content:center; padding:24px;
+}
+body.authed #loginGate{ display:none; }
+.lg-card{ width:100%; max-width:360px; text-align:center; }
+.lg-lamp{ width:14px; height:14px; border-radius:50%; background:var(--amber); box-shadow:0 0 12px 3px rgba(242,169,59,.55); margin:0 auto 16px; }
+.lg-card h1{ font-size:20px; letter-spacing:.08em; text-transform:uppercase; margin:0 0 6px; }
+.lg-card p{ color:var(--text-muted); font-size:13px; margin:0 0 24px; }
+.lg-btn{
+  display:block; width:100%; margin-bottom:12px; padding:16px 14px; border-radius:12px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  font-size:16px; font-weight:700; cursor:pointer;
+}
+.lg-btn small{ display:block; font-size:11.5px; font-weight:400; color:var(--text-dim); margin-top:3px; }
+.lg-btn:active{ background:var(--surface-3); }
+.lg-btn.admin{ border-color:var(--amber-dim); }
+.lg-btn.primary{ background:var(--amber); color:#1a1400; border-color:var(--amber); }
+.lg-input{
+  width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  padding:14px; border-radius:10px; font-size:18px; text-align:center; letter-spacing:.3em; margin-bottom:10px;
+}
+.lg-input:focus{ outline:none; border-color:var(--amber); }
+.lg-status{ min-height:18px; font-size:13px; color:var(--text-muted); margin-bottom:12px; }
+.lg-status.err{ color:var(--red); }
+#roleFooter{ margin-top:8px; }
+#roleFooter a{ color:var(--amber); text-decoration:none; }
+.mod-tracker .field input[type=password]{
+  width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  padding:10px 11px; border-radius:8px; font-size:14px; margin-bottom:8px;
+}
+
+.mod-tracker .oc-no-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+.mod-tracker .oc-copy{
+  flex:none; background:var(--surface-3); border:1px solid var(--border); color:var(--text-muted);
+  border-radius:6px; font-size:12px; line-height:1; padding:4px 6px; cursor:pointer; min-width:26px;
+}
+.mod-tracker .oc-copy:active{ background:var(--surface-2); }
+.mod-tracker .oc-copy.done{ color:var(--green); border-color:var(--green); }
+
+/* Прострочені картки (заявки / нові зліценія): сірі + позначка */
+.mod-tracker .order-card .oc-overdue{ display:none; }
+.mod-tracker .order-card.overdue{ border-left-color:#6b7178 !important; box-shadow:none !important; filter:grayscale(1); opacity:.8; }
+.mod-tracker .order-card.overdue .oc-no,
+.mod-tracker .order-card.overdue .oc-main,
+.mod-tracker .order-card.overdue .oc-date,
+.mod-tracker .order-card.overdue .oc-label,
+.mod-tracker .order-card.overdue .oc-match,
+.mod-tracker .order-card.overdue .oc-waiting{ color:#8a9199 !important; }
+.mod-tracker .order-card.overdue .oc-overdue{
+  display:inline-block; margin-top:6px; font-size:10px; font-weight:700; letter-spacing:.04em;
+  color:#c9ced3; background:#3a4046; border-radius:20px; padding:2px 8px;
+}
+.mod-tracker .oc-ilosc-missing{ color:var(--text-dim) !important; }
+
+/* Пошук у вкладці "Заявки" */
+.mod-tracker .search-wrap{ margin-bottom:12px; }
+.mod-tracker .search-input{
+  width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  padding:11px 12px; border-radius:8px; font-size:14px; -webkit-appearance:none; appearance:none;
+}
+.mod-tracker .search-input:focus{ outline:none; border-color:var(--amber); }
+
+/* Режим "Користувач": тільки перегляд */
+body.role-user .tab[data-tab=settings],
+body.role-user #view-zlyttya .toolbar,
+body.role-user #view-neworders .toolbar,
+body.role-user #view-labels .toolbar,
+body.role-user #btnAddOrder,
+body.role-user #btnClearOrders,
+body.role-user [data-action=delete-label],
+body.role-user .detail-delete-row,
+body.role-user .hl-x,
+body.role-user .hl-xrow,
+body.role-user .hl-del,
+body.role-user #odSave,
+body.role-user #odDelete{ display:none !important; }
+body.role-calc .tab:not([data-tab=zlyttya]),
+body.role-calc #view-hale,
+body.role-calc #view-neworders,
+body.role-calc #view-orders,
+body.role-calc #view-labels,
+body.role-calc #view-settings{ display:none !important; }
+body.role-user .oc-brought-switch{ pointer-events:none; }
+body.role-user #overlayOrderDetail input,
+body.role-user #overlayOrderDetail select{ pointer-events:none; }
 </style>
 </head>
 <body>
+<div id="loginGate">
+  <div class="lg-card">
+    <div class="lg-lamp"></div>
+    <h1>Виробництво</h1>
+    <div id="lgChoose">
+      <p>Оберіть режим входу</p>
+      <button class="lg-btn" id="lgUser" type="button">👤 Користувач<small>тільки перегляд, потрібен пароль</small></button>
+      <button class="lg-btn" id="lgCalc" type="button">⏱️ Калькулятор кінця зліценія<small>тільки вкладка «Таймер», з можливістю роботи</small></button>
+      <button class="lg-btn admin" id="lgAdmin" type="button">🔑 Адміністратор<small>повний доступ, потрібен пароль</small></button>
+    </div>
+    <div id="lgPass" style="display:none;">
+      <p id="lgPassTitle">Введіть пароль</p>
+      <input class="lg-input" type="password" id="lgPassInput" autocomplete="off" autocapitalize="off" placeholder="••••">
+      <div class="lg-status" id="lgStatus"></div>
+      <button class="lg-btn primary" id="lgLogin" type="button">Увійти</button>
+      <button class="lg-btn" id="lgBack" type="button">Назад</button>
+    </div>
+  </div>
+</div>
 <div class="app">
  
   <header class="top">
@@ -570,7 +691,7 @@ footer{
     </div>
     <div class="tabs">
       <button class="tab active" data-tab="hale">Hale</button>
-      <button class="tab" data-tab="zlyttya">Злиття</button>
+      <button class="tab" data-tab="zlyttya">Таймер ⏱️</button>
       <button class="tab" data-tab="neworders">Нові зліценія</button>
       <button class="tab" data-tab="orders">Заявки</button>
       <button class="tab" data-tab="labels">Етикетки</button>
@@ -607,6 +728,10 @@ footer{
         <button class="btn" id="btnPrintOrders">🖨️ Друк</button>
         <button class="btn btn-danger" id="btnClearOrders">Очистити все</button>
       </div>
+      <div class="search-wrap">
+        <input type="search" class="search-input" id="ordersSearch" placeholder="🔍 Пошук по заявках (будь-яке слово)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="hint" id="ordersSearchInfo"></div>
+      </div>
       <div class="order-cards" id="ordersList"></div>
     </section>
  
@@ -624,9 +749,26 @@ footer{
       <div class="field">
         <label>API ключі Gemini (розпізнавання фото) · перемикання вручну</label>
         <div id="apiKeysWrap"></div>
-        <div class="status-line" id="apiKeysStatus">Оберіть точкою активний ключ. Модель: gemini-3.5-flash-lite.</div>
+        <div class="status-line" id="apiKeysStatus">Оберіть точкою активний ключ.</div>
         <div class="hint">Ключі зберігаються тільки на цьому пристрої і не потрапляють у спільну базу.</div>
       </div>
+
+      <!-- Вибір моделі Gemini -->
+      <div class="field">
+        <label>Модель Gemini (розпізнавання фото)</label>
+        <div class="model-box">
+          <div class="model-current"><span>Активна модель:</span> <b id="modelCurrent">—</b></div>
+          <select id="modelSelect"></select>
+          <input type="text" id="modelCustom" placeholder="або впишіть назву вручну, напр. gemini-2.5-flash" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <div class="model-actions">
+            <button class="btn" id="btnRefreshModels" type="button">🔄 Оновити список</button>
+            <button class="btn" id="btnTestModel" type="button">✔️ Перевірити</button>
+          </div>
+          <div class="status-line" id="modelStatus"></div>
+          <div class="hint">«Оновити список» завантажує з Google актуальні моделі, доступні саме для вашого активного ключа. «Перевірити» робить тестовий запит до обраної моделі. Вибір зберігається тільки на цьому пристрої.</div>
+        </div>
+      </div>
+
       <div class="field">
         <label>Додати номер машини (для заявок/етикеток)</label>
         <div class="row2">
@@ -639,6 +781,34 @@ footer{
         <div class="machine-wrap settings-list" id="machinesList"></div>
       </div>
       <button class="btn btn-danger btn-block" id="btnResetMachines">Скинути список машин до типового</button>
+
+      <div class="field" style="margin-top:22px;">
+        <label>Пароль користувача (режим перегляду)</label>
+        <div class="model-box">
+          <input type="password" id="upNew" placeholder="Новий пароль користувача (мін. 4 символи)" autocomplete="off">
+          <input type="password" id="upNew2" placeholder="Повторіть пароль" autocomplete="off">
+          <div class="model-actions">
+            <button class="btn" id="btnChangeUserPw" type="button">Змінити пароль користувача</button>
+          </div>
+          <div class="status-line" id="upStatus"></div>
+          <div class="hint">Типовий пароль користувача, поки ви його не змінили: 1111.</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:22px;">
+        <label>Пароль адміністратора</label>
+        <div class="model-box">
+          <input type="password" id="pwCur" placeholder="Поточний пароль" autocomplete="off">
+          <input type="password" id="pwNew" placeholder="Новий пароль (мін. 4 символи)" autocomplete="off">
+          <input type="password" id="pwNew2" placeholder="Повторіть новий пароль" autocomplete="off">
+          <div class="model-actions">
+            <button class="btn" id="btnChangePw" type="button">Змінити пароль</button>
+            <button class="btn btn-danger" id="btnLogout" type="button">Вийти</button>
+          </div>
+          <div class="status-line" id="pwStatus"></div>
+          <div class="hint">Пароль зберігається у спільній базі (у вигляді хешу), тому діє на всіх пристроях.</div>
+        </div>
+      </div>
     </section>
     <!-- ======================= HALE (схеми зал) ======================= -->
     <section id="view-hale" class="mod-hale active">
@@ -655,7 +825,7 @@ footer{
 
   </main>
  
-  <footer>Дані спільні для всіх, хто відкриває це посилання, і оновлюються автоматично в реальному часі.</footer>
+  <footer>Дані спільні для всіх, хто відкриває це посилання, і оновлюються автоматично в реальному часі.<div id="roleFooter"><span id="roleLabel"></span> · <a href="#" id="roleSwitch">Змінити режим</a></div></footer>
 </div>
  
 <!-- ======================= МОДАЛКИ: ЗЛИТТЯ ======================= -->
@@ -900,6 +1070,26 @@ if (window.supabase) {
 // Записи, зроблені до цього оновлення, не мають поля kind і трактуються як 'zlyttya'
 // (щоб старі дані з контролю злиття лишились на місці).
 const TABLE = 'machines';
+
+// Роль поточної сесії: 'admin' | 'user' | null (ще не обрано).
+(function () {
+  var role = null;
+  try { role = sessionStorage.getItem('prod_role'); } catch (e) {}
+  if (role !== 'admin' && role !== 'user' && role !== 'calc') role = null;
+  // Пряме посилання: ?mode=calc відкриває калькулятор (Таймер) без екрана входу.
+  try {
+    var qm = new URLSearchParams(location.search).get('mode');
+    if (qm === 'calc') {
+      role = qm;
+      sessionStorage.setItem('prod_role', role);
+    }
+  } catch (e) {}
+  window.__role = role;
+  window.__isAdmin = function () { return window.__role === 'admin'; };
+  // Право працювати з вкладкою "Таймер" (додавати/видаляти картки): адмін і режим калькулятора.
+  window.__canTimer = function () { return window.__role === 'admin' || window.__role === 'calc'; };
+  if (role) document.body.classList.add('authed', 'role-' + role);
+})();
  
 /* ======================= ТАБИ ======================= */
 document.querySelectorAll(".tab").forEach(t => {
@@ -956,7 +1146,7 @@ document.querySelectorAll(".tab").forEach(t => {
  
   // Міст для вкладки Hale: віддає картки злиття з обрахунками (тільки читання).
   window.__zlGet = function () {
-    return machines.map(function (m) {
+    return machines.filter(function (m) { return !isExpired(m); }).map(function (m) {
       var c = computeMachine(m);
       return { m: m, c: c, st: stateFor(c.remainingSeconds, c.remainingPieces) };
     });
@@ -964,6 +1154,7 @@ document.querySelectorAll(".tab").forEach(t => {
  
   // Міст для вкладки Hale: видалення картки злиття (з підтвердженням у самій панелі Hale).
   window.__zlDelete = function (id) {
+    if (!window.__canTimer()) return Promise.resolve(false);
     const backup = machines;
     machines = machines.filter(m => String(m.id) !== String(id));
     saveCachedMachines(machines);
@@ -1000,6 +1191,46 @@ document.querySelectorAll(".tab").forEach(t => {
   }
   function fmtTimeOnly(date) { return `${pad(date.getHours())}:${pad(date.getMinutes())}`; }
  
+  // Завершені картки лишаються в кінці списку і зникають через 12 годин після завершення.
+  const FINISHED_TTL_MS = 12 * 60 * 60 * 1000;
+  const deletingIds = new Set();
+
+  function isExpired(m, calc) {
+    calc = calc || computeMachine(m);
+    return calc.remainingPieces <= 0 && (Date.now() - calc.finishDate.getTime()) > FINISHED_TTL_MS;
+  }
+
+  // Спочатку ті, де лишилось менше часу; завершені - в кінці (свіжіші вище).
+  function visibleSorted() {
+    const arr = [];
+    machines.forEach(function (m) {
+      const c = computeMachine(m);
+      if (isExpired(m, c)) return;
+      arr.push({ m: m, calc: c });
+    });
+    arr.sort(function (a, b) {
+      const af = a.calc.remainingPieces <= 0, bf = b.calc.remainingPieces <= 0;
+      if (af !== bf) return af ? 1 : -1;
+      if (af) return b.calc.finishDate - a.calc.finishDate;
+      return a.calc.remainingSeconds - b.calc.remainingSeconds;
+    });
+    return arr;
+  }
+
+  // Автоматичне видалення прострочених карток (виконують режими з правом працювати з Таймером).
+  function cleanupExpired() {
+    if (!window.__canTimer || !window.__canTimer()) return;
+    machines.filter(function (m) { return !deletingIds.has(String(m.id)) && isExpired(m); }).forEach(function (m) {
+      const id = String(m.id);
+      deletingIds.add(id);
+      machines = machines.filter(function (x) { return String(x.id) !== id; });
+      saveCachedMachines(machines);
+      deleteMachineOnServer(m.id).then(function (ok) {
+        if (!ok) setTimeout(function () { deletingIds.delete(id); }, 60000);
+      });
+    });
+  }
+
   function computeMachine(m) {
     const fullPallets = Math.max(m.palletNum - 1, 0);
     const doneAtEntry = (fullPallets * m.perPallet) + m.onCurrent;
@@ -1042,13 +1273,13 @@ document.querySelectorAll(".tab").forEach(t => {
   }
  
   function render() {
-    if (machines.length === 0) {
+    const list = visibleSorted();
+    if (list.length === 0) {
       emptyState.style.display = 'block';
       cardsWrap.innerHTML = '';
     } else {
       emptyState.style.display = 'none';
-      cardsWrap.innerHTML = machines.map((m) => {
-        const calc = computeMachine(m);
+      cardsWrap.innerHTML = list.map(({ m, calc }) => {
         const state = stateFor(calc.remainingSeconds, calc.remainingPieces);
         return `
           <div class="tile state-${state}" data-action="open-detail" data-id="${m.id}">
@@ -1117,9 +1348,10 @@ document.querySelectorAll(".tab").forEach(t => {
     if (e.target === detailOverlay) { closeDetail(); return; }
     if (e.target.closest('[data-action="close-detail"]')) { closeDetail(); return; }
     const btn = e.target.closest('[data-action="delete"]');
-    if (btn) { pendingDeleteId = btn.dataset.id; renderDetail(); return; }
+    if (btn) { if (!window.__canTimer()) return; pendingDeleteId = btn.dataset.id; renderDetail(); return; }
     const yesBtn = e.target.closest('[data-action="confirm-delete"]');
     if (yesBtn) {
+      if (!window.__canTimer()) return;
       const id = yesBtn.dataset.id;
       const backup = machines;
       machines = machines.filter(m => String(m.id) !== String(id));
@@ -1142,6 +1374,7 @@ document.querySelectorAll(".tab").forEach(t => {
   const formError = document.getElementById('formError');
   const addBtn = document.getElementById('addBtn');
   addBtn.addEventListener('click', async function () {
+    if (!window.__canTimer()) return;
     formError.textContent = '';
     const machine = document.getElementById('f-machine').value.trim();
     const total = parseInt(document.getElementById('f-total').value, 10);
@@ -1188,7 +1421,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
  
   const addOverlay = document.getElementById('addOverlay');
-  function openAddPanel() { addOverlay.classList.add('open'); document.getElementById('f-machine').focus(); }
+  function openAddPanel() { if (!window.__canTimer()) return; addOverlay.classList.add('open'); document.getElementById('f-machine').focus(); }
   function closeAddPanel() { addOverlay.classList.remove('open'); }
  
   document.getElementById('openAddPanelBtn').addEventListener('click', openAddPanel);
@@ -1231,7 +1464,7 @@ document.querySelectorAll(".tab").forEach(t => {
     document.getElementById('clock').textContent = fmtDateTime(new Date());
   }
  
-  setInterval(function () { tickClock(); render(); }, 1000);
+  setInterval(function () { tickClock(); cleanupExpired(); render(); }, 1000);
   tickClock();
   render();
  
@@ -1257,7 +1490,30 @@ document.querySelectorAll(".tab").forEach(t => {
   const LS_ACTIVE_KEY = "flt_gemini_active_v1";
   const LS_BATCH_SIZE = "flt_photo_batch_size_v1";
   const LS_BATCH_MODE = "flt_photo_batch_mode_v1";
-  const GEMINI_MODEL = "gemini-3.5-flash-lite";
+  const LS_MODEL = "flt_gemini_model_v1";
+  const LS_MODEL_LIST = "flt_gemini_model_list_v1";
+
+  // Типова модель та стартовий список. Актуальний список можна завантажити з API кнопкою "Оновити список".
+  const DEFAULT_MODEL = "gemini-2.5-flash";
+  const PRESET_MODELS = [
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-3-flash-preview",
+    "gemini-3-pro-preview"
+  ];
+  const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
+
+  function cleanModelName(s){ return String(s || "").trim().replace(/^models\//, ""); }
+  function loadModel(){ return cleanModelName(localStorage.getItem(LS_MODEL)) || DEFAULT_MODEL; }
+  function loadModelList(){
+    try{
+      const a = JSON.parse(localStorage.getItem(LS_MODEL_LIST) || "null");
+      if(Array.isArray(a) && a.length) return a.map(cleanModelName).filter(Boolean);
+    }catch(e){}
+    return PRESET_MODELS.slice();
+  }
+  function geminiUrl(){ return `${GEMINI_BASE}/models/${encodeURIComponent(state.model)}:generateContent`; }
  
   function loadApiKeys(){
     const raw = JSON.parse(localStorage.getItem(LS_APIKEYS) || "null") || [];
@@ -1283,7 +1539,9 @@ document.querySelectorAll(".tab").forEach(t => {
     activeKeyIndex: Number(localStorage.getItem(LS_ACTIVE_KEY) || "0"),
     machineListRowId: null,
     batchSize: loadBatchSize(),
-    batchMode: loadBatchMode()
+    batchMode: loadBatchMode(),
+    model: loadModel(),
+    modelList: loadModelList()
   };
  
   // Міст для вкладки Hale: віддає стан трекера (заявки, нові зліценія, етикетки) - тільки читання.
@@ -1291,6 +1549,7 @@ document.querySelectorAll(".tab").forEach(t => {
   // Міст для вкладки Hale: видалення заявки / зліценія / етикетки за id.
   // Міст для вкладки Hale: перемикач "Етикетку принесено" на заявці.
   window.__trToggleBrought = async function (id) {
+    if (!window.__isAdmin()) return false;
     const o = state.orders.find(x => String(x.id) === String(id));
     if (!o) return false;
     const updated = await updateTrackerRow(o.id, 'order', {
@@ -1303,6 +1562,7 @@ document.querySelectorAll(".tab").forEach(t => {
     return !!updated;
   };
   window.__trDelete = async function (id) {
+    if (!window.__isAdmin()) return false;
     const ok = await deleteTrackerRow(id);
     if (!ok) alert('Не вдалося видалити на сервері.');
     await syncTrackerFromServer();
@@ -1373,10 +1633,12 @@ document.querySelectorAll(".tab").forEach(t => {
       state.machineListRowId = canonical.id;
       state.machines = Array.isArray(canonical.data.machines) ? canonical.data.machines : DEFAULT_MACHINES.slice();
     } else {
-      const created = await insertTrackerRow('tracker_machine_list', { machines: DEFAULT_MACHINES.slice() });
+      const created = window.__isAdmin() ? await insertTrackerRow('tracker_machine_list', { machines: DEFAULT_MACHINES.slice() }) : null;
       if (created){ state.machineListRowId = created.id; state.machines = created.data.machines; }
     }
  
+    recompute();
+    purgeExpired();
     renderAll();
   }
  
@@ -1409,6 +1671,113 @@ document.querySelectorAll(".tab").forEach(t => {
     const inp = e.target.closest("[data-action=edit-key]");
     if(inp){ state.apiKeys[Number(inp.dataset.i)] = inp.value; saveApiKeys(); }
   });
+
+  // ---------- SETTINGS: ВИБІР МОДЕЛІ GEMINI ----------
+  const modelSelect = document.getElementById("modelSelect");
+  const modelCustom = document.getElementById("modelCustom");
+  const modelCurrent = document.getElementById("modelCurrent");
+  const modelStatus = document.getElementById("modelStatus");
+  const btnRefreshModels = document.getElementById("btnRefreshModels");
+  const btnTestModel = document.getElementById("btnTestModel");
+
+  function setModelStatus(text, cls){
+    modelStatus.textContent = text || "";
+    modelStatus.className = "status-line" + (cls ? " " + cls : "");
+  }
+  function saveModel(){ localStorage.setItem(LS_MODEL, state.model); }
+  function saveModelList(){ localStorage.setItem(LS_MODEL_LIST, JSON.stringify(state.modelList)); }
+
+  function renderModelPicker(){
+    const list = state.modelList.slice();
+    if(state.model && !list.includes(state.model)) list.unshift(state.model);
+    modelSelect.innerHTML = list.map(m =>
+      `<option value="${escapeAttr(m)}" ${m === state.model ? "selected" : ""}>${escapeHtml(m)}</option>`
+    ).join("");
+    modelCurrent.textContent = state.model;
+    if(document.activeElement !== modelCustom) modelCustom.value = "";
+  }
+  function applyModel(name){
+    const n = cleanModelName(name);
+    if(!n) return;
+    state.model = n;
+    saveModel();
+    renderModelPicker();
+    setModelStatus("Модель змінено на " + n + ".", "ok");
+  }
+
+  modelSelect.addEventListener("change", () => applyModel(modelSelect.value));
+  modelCustom.addEventListener("change", () => {
+    const n = cleanModelName(modelCustom.value);
+    if(!n) return;
+    if(!state.modelList.includes(n)){ state.modelList.push(n); saveModelList(); }
+    applyModel(n);
+    modelCustom.value = "";
+  });
+
+  btnRefreshModels.addEventListener("click", async () => {
+    const apiKey = getActiveApiKey();
+    if(!apiKey){
+      setModelStatus(`Немає ключа для слоту ${state.activeKeyIndex+1}. Додайте його вище.`, "err");
+      return;
+    }
+    btnRefreshModels.disabled = true;
+    setModelStatus("Завантаження списку моделей…");
+    try{
+      let names = [];
+      let pageToken = "";
+      for(let i = 0; i < 5; i++){
+        const url = `${GEMINI_BASE}/models?pageSize=1000` + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "");
+        const resp = await fetch(url, { headers: { "x-goog-api-key": apiKey } });
+        const data = await resp.json();
+        if(data.error) throw new Error(data.error.message || "Gemini API error");
+        (data.models || []).forEach(m => {
+          const methods = m.supportedGenerationMethods || [];
+          const name = cleanModelName(m.name);
+          if(methods.includes("generateContent") && /^gemini-/.test(name)) names.push(name);
+        });
+        if(!data.nextPageToken) break;
+        pageToken = data.nextPageToken;
+      }
+      names = Array.from(new Set(names));
+      // Прибираємо моделі, які не підходять для розпізнавання фото (tts, image-generation, embedding, live, thinking-only тощо).
+      const filtered = names.filter(n => !/(tts|image|embedding|live|audio|robotics|computer-use|native)/i.test(n));
+      if(filtered.length === 0) throw new Error("API не повернув жодної підходящої моделі.");
+      // Новіші версії - вище.
+      filtered.sort((a,b) => b.localeCompare(a, undefined, { numeric: true }));
+      state.modelList = filtered;
+      saveModelList();
+      renderModelPicker();
+      setModelStatus(`Знайдено моделей: ${filtered.length}. Оберіть зі списку.`, "ok");
+    }catch(err){
+      setModelStatus("Помилка: " + err.message, "err");
+    }
+    btnRefreshModels.disabled = false;
+  });
+
+  btnTestModel.addEventListener("click", async () => {
+    const apiKey = getActiveApiKey();
+    if(!apiKey){
+      setModelStatus(`Немає ключа для слоту ${state.activeKeyIndex+1}. Додайте його вище.`, "err");
+      return;
+    }
+    btnTestModel.disabled = true;
+    setModelStatus("Перевірка " + state.model + "…");
+    try{
+      const resp = await fetch(geminiUrl(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with the single word: OK" }] }] })
+      });
+      const data = await resp.json();
+      if(data.error) throw new Error(data.error.message || "Gemini API error");
+      const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+      const txt = parts.map(p => p.text || "").join("").trim();
+      setModelStatus(`✓ Модель ${state.model} працює` + (txt ? ` (відповідь: ${txt.slice(0,30)})` : "") + ".", "ok");
+    }catch(err){
+      setModelStatus("✗ " + err.message, "err");
+    }
+    btnTestModel.disabled = false;
+  });
  
   function extractDigits(code){
     if(!code) return null;
@@ -1427,6 +1796,83 @@ document.querySelectorAll(".tab").forEach(t => {
     if(!m) return "9999-99-99";
     return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
   }
+  // Сортування за датою початку: найближчі (сьогодні й майбутні) - першими, минулі - в кінці
+  // (від найсвіжішої до найстарішої), без дати - в самому кінці.
+  function dateRank(str){
+    const m = String(str||'').trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+    if(!m) return [2, 0];
+    const v = new Date(+m[3], +m[2]-1, +m[1]).getTime();
+    const t = new Date(); t.setHours(0,0,0,0);
+    return v >= t.getTime() ? [0, v] : [1, -v];
+  }
+  function cmpByDate(a, b){
+    const ra = dateRank(a), rb = dateRank(b);
+    return (ra[0] - rb[0]) || (ra[1] - rb[1]);
+  }
+
+  // Скільки повних днів минуло від дати початку (дд.мм.рррр). null - дати немає. Сьогодні = 0.
+  const OVERDUE_GRAY_DAYS = 1;    // сірі та з позначкою, коли прострочено БІЛЬШЕ ніж на 1 день
+  const OVERDUE_DELETE_DAYS = 5;  // видаляються, коли прострочено на 5 днів
+  function daysPast(str){
+    const m = String(str||'').trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+    if(!m) return null;
+    const v = new Date(+m[3], +m[2]-1, +m[1]).getTime();
+    const t = new Date(); t.setHours(0,0,0,0);
+    return Math.round((t.getTime() - v) / 86400000);
+  }
+  function isOverdueGray(str){ const d = daysPast(str); return d !== null && d > OVERDUE_GRAY_DAYS; }
+  function isOverdueDelete(str){ const d = daysPast(str); return d !== null && d >= OVERDUE_DELETE_DAYS; }
+
+  // Кількість: якщо це просто число - додаємо "шт".
+  function iloscHtml(v){
+    const t = String(v||'').trim();
+    if(!t) return `<div class="oc-ilosc oc-ilosc-missing">Кількість: —</div>`;
+    const f = /^[\d\s.,]+$/.test(t) ? t + ' шт' : t;
+    return `<div class="oc-ilosc">Кількість: ${escapeHtml(f)}</div>`;
+  }
+
+  // Пошук по заявках: нечутливий до регістру та діакритики (ł→l), усі введені слова мають бути в заявці.
+  function normSearch(s){
+    return String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+  }
+  function orderHaystack(o){
+    return normSearch([o.numerZlecenia, o.machine, o.dateEff, o.date, o.nrKatalogowy, o.nazwaProduktu,
+      o.labelCode, o.uwagiZlecenia, o.iloscNaZleceniu, o.matched ? 'етикетка знайдена' : 'очікує етикетку',
+      o.labelBrought ? 'принесено' : ''].join(' '));
+  }
+  let ordersQuery = "";
+  function sortedFilteredOrders(){
+    const sorted = state.orders.slice().sort((a,b) => {
+      const d = cmpByDate(a.dateEff, b.dateEff);
+      if (d) return d;
+      if (!!a.labelBrought !== !!b.labelBrought) return a.labelBrought ? 1 : -1;
+      if (a.matched !== b.matched) return a.matched ? -1 : 1;
+      return 0;
+    });
+    const words = normSearch(ordersQuery).split(' ').filter(Boolean);
+    if(!words.length) return sorted;
+    return sorted.filter(o => { const hay = orderHaystack(o); return words.every(w => hay.includes(w)); });
+  }
+
+  // Автовидалення прострочених (на 5+ днів) заявок та нових зліценій. Видаляє з бази адміністратор;
+  // для всіх інших такі картки просто не показуються.
+  const purgingIds = new Set();
+  function purgeExpired(){
+    const expOrders = state.orders.filter(o => isOverdueDelete(o.dateEff));
+    const expNew = state.newOrders.filter(no => isOverdueDelete(no.date));
+    if(!expOrders.length && !expNew.length) return;
+    const ids = new Set(expOrders.concat(expNew).map(x => String(x.id)));
+    state.orders = state.orders.filter(o => !ids.has(String(o.id)));
+    state.newOrders = state.newOrders.filter(no => !ids.has(String(no.id)));
+    if(window.__isAdmin && window.__isAdmin()){
+      ids.forEach(id => {
+        if(purgingIds.has(id)) return;
+        purgingIds.add(id);
+        deleteTrackerRow(id).then(ok => { if(!ok) setTimeout(() => purgingIds.delete(id), 60000); });
+      });
+    }
+  }
+
   function guessMachine(code){
     if(!code) return null;
     const up = code.toUpperCase();
@@ -1519,13 +1965,22 @@ document.querySelectorAll(".tab").forEach(t => {
     for(let i=0;i<arr.length;i+=size) out.push(arr.slice(i,i+size));
     return out;
   }
+
+  // Формує зрозуміле повідомлення про помилку Gemini (з підказкою, якщо модель не знайдена).
+  function geminiErrorMessage(err){
+    let msg = (err && err.message) || "Gemini API error";
+    if(/not found|not supported|404/i.test(msg)){
+      msg += ` — модель «${state.model}» недоступна. Виберіть іншу в Налаштуваннях (кнопка «Оновити список»).`;
+    }
+    return `Слот ${state.activeKeyIndex+1}: ${msg}`;
+  }
  
   async function ocrImage(file){
     const apiKey = getActiveApiKey();
     if(!apiKey) throw new Error(`Немає ключа для слоту ${state.activeKeyIndex+1}. Додайте його в Налаштуваннях або оберіть інший активний ключ.`);
     const base64 = await fileToBase64(file);
     const mediaType = file.type || "image/jpeg";
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    const resp = await fetch(geminiUrl(), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -1540,8 +1995,7 @@ document.querySelectorAll(".tab").forEach(t => {
     });
     const data = await resp.json();
     if(data.error){
-      const msg = data.error.message || "Gemini API error";
-      throw new Error(`Слот ${state.activeKeyIndex+1}: ${msg}`);
+      throw new Error(geminiErrorMessage(data.error));
     }
     const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
     return parts.map(p => p.text || "").join("\n");
@@ -1641,7 +2095,7 @@ document.querySelectorAll(".tab").forEach(t => {
   async function callGeminiStructured(base64, mime){
     const apiKey = getActiveApiKey();
     if(!apiKey) throw new Error(`Немає ключа для слоту ${state.activeKeyIndex+1}. Додайте його в Налаштуваннях або оберіть інший активний ключ.`);
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    const resp = await fetch(geminiUrl(), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -1657,7 +2111,7 @@ document.querySelectorAll(".tab").forEach(t => {
     });
     const data = await resp.json();
     if(data.error){
-      throw new Error(`Слот ${state.activeKeyIndex+1}: ${data.error.message || 'Gemini API error'}`);
+      throw new Error(geminiErrorMessage(data.error));
     }
     const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
     const text = parts.map(p => p.text || "").join("");
@@ -1685,21 +2139,24 @@ document.querySelectorAll(".tab").forEach(t => {
   }
  
   const ordersList = document.getElementById("ordersList");
+  const ordersSearch = document.getElementById("ordersSearch");
+  const ordersSearchInfo = document.getElementById("ordersSearchInfo");
+  ordersSearch.addEventListener("input", () => { ordersQuery = ordersSearch.value; renderOrders(); });
   function renderOrders(){
     // Спочатку заявки, для яких вже знайдено співпадіння етикетки,
     // потім ті, що ще чекають; в межах групи - за датою початку.
-    const arr = state.orders.slice().sort((a,b) => {
-      if (!!a.labelBrought !== !!b.labelBrought) return a.labelBrought ? 1 : -1;
-      if (a.matched !== b.matched) return a.matched ? -1 : 1;
-      return sortableDate(a.dateEff).localeCompare(sortableDate(b.dateEff));
-    });
+    const arr = sortedFilteredOrders();
+    const hasQuery = normSearch(ordersQuery) !== "";
+    ordersSearchInfo.textContent = hasQuery ? `Знайдено: ${arr.length} з ${state.orders.length}` : "";
     if(arr.length === 0){
-      ordersList.innerHTML = `<div class="empty">Немає заявок.<br>Натисніть «Додати фото заявок», щоб розпізнати їх з фото екрана.</div>`;
+      ordersList.innerHTML = hasQuery && state.orders.length
+        ? `<div class="empty">Нічого не знайдено за запитом.</div>`
+        : `<div class="empty">Немає заявок.<br>Натисніть «Додати фото заявок», щоб розпізнати їх з фото екрана.</div>`;
       return;
     }
     ordersList.innerHTML = arr.map(o => {
       const missing = !o.machine || !o.numerZlecenia;
-      const cls = o.matched ? "matched" : (missing ? "warn" : "");
+      const cls = (o.matched ? "matched" : (missing ? "warn" : "")) + (isOverdueGray(o.dateEff) ? " overdue" : "");
       const code = extractDigits(o.labelCode) ? o.labelCode.trim() : (o.labelCode ? o.labelCode : 'код?');
       const mainLine = `${o.machine || 'машина?'}  ${code}`;
       const badge = o.matched
@@ -1710,6 +2167,8 @@ document.querySelectorAll(".tab").forEach(t => {
           <div class="oc-no">${escapeHtml(o.numerZlecenia || 'без номера')}</div>
           <div class="oc-main">${escapeHtml(mainLine)}</div>
           <div class="oc-date">${escapeHtml(o.dateEff || 'дата?')}</div>
+          ${iloscHtml(o.iloscNaZleceniu)}
+          <div class="oc-overdue">просрочени</div>
           ${badge}
           <div class="oc-brought-row">
             <span class="oc-brought-label">Етикетку принесено</span>
@@ -1722,11 +2181,17 @@ document.querySelectorAll(".tab").forEach(t => {
   const newOrdersList = document.getElementById("newOrdersList");
   function renderNewOrders(){
     const arr = state.newOrders.slice().sort((a,b) => {
+      // Зліценія з невідомим кодом етикетки - на самому початку (крім прострочених сірих - ті в кінці).
+      const am = !extractDigits(a.labelCode) && !isOverdueGray(a.date);
+      const bm = !extractDigits(b.labelCode) && !isOverdueGray(b.date);
+      if (am !== bm) return am ? -1 : 1;
+      const d = cmpByDate(a.date, b.date);
+      if (d) return d;
       if (!!a.brought !== !!b.brought) return a.brought ? 1 : -1;
       const aMissing = !extractDigits(a.labelCode);
       const bMissing = !extractDigits(b.labelCode);
       if (aMissing !== bMissing) return aMissing ? -1 : 1;
-      return sortableDate(a.date).localeCompare(sortableDate(b.date));
+      return 0;
     });
     if(arr.length === 0){
       newOrdersList.innerHTML = `<div class="empty">Немає нових зліценій.<br>Натисніть «Додати фото зліценій», щоб розпізнати їх з фото екрана.</div>`;
@@ -1735,16 +2200,17 @@ document.querySelectorAll(".tab").forEach(t => {
     newOrdersList.innerHTML = arr.map(no => {
       const hasLabel = extractDigits(no.labelCode);
       const isFresh = no.createdAt && (Date.now() - no.createdAt) < (10 * 60 * 1000);
-      const colorCls = isFresh ? 'fresh-card' : (hasLabel ? '' : 'missing-label');
+      const colorCls = (isFresh ? 'fresh-card' : '') + (hasLabel ? '' : ' missing-label') + (isOverdueGray(no.date) ? ' overdue' : '');
       const labelLine = hasLabel
         ? `<div class="oc-label">${escapeHtml(no.labelCode.trim())}</div>`
         : `<div class="oc-label oc-label-missing">код етикетки невідомий</div>`;
       return `
         <div class="order-card new-zlecenie ${colorCls}" data-id="${no.id}" data-kind="neworder">
-          <div class="oc-no">${escapeHtml(no.numerZlecenia || 'без номера')}</div>
+          <div class="oc-no-row"><div class="oc-no">${escapeHtml(no.numerZlecenia || 'без номера')}</div>${no.numerZlecenia ? `<button class="oc-copy" type="button" data-action="copy-num" data-num="${escapeAttr(no.numerZlecenia)}" title="Скопіювати номер">📋</button>` : ''}</div>
           <div class="oc-main">${escapeHtml(no.machine || 'машина?')}</div>
           <div class="oc-date">${escapeHtml(no.date || 'дата?')}</div>
-          ${no.ilosc ? `<div class="oc-ilosc">Ilość: ${escapeHtml(no.ilosc)}</div>` : ''}
+          ${iloscHtml(no.ilosc)}
+          <div class="oc-overdue">просрочени</div>
           ${labelLine}
           <div class="brought-wrap"><div class="brought-dot ${no.brought ? 'on':''}"></div><span>${no.brought ? 'Принесено' : 'Не принесено'}</span></div>
         </div>`;
@@ -1783,7 +2249,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
   function escapeAttr(s){ return String(s||"").replace(/"/g,"&quot;"); }
  
-  function renderAll(){ recompute(); renderOrders(); renderNewOrders(); renderLabels(); renderMachines(); renderApiKeys(); }
+  function renderAll(){ recompute(); renderOrders(); renderNewOrders(); renderLabels(); renderMachines(); renderApiKeys(); renderModelPicker(); }
  
   const machinesListEl = document.getElementById("machinesList");
   function renderMachines(){
@@ -1845,6 +2311,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
   document.getElementById("odCancel").addEventListener("click", () => overlayOrderDetail.classList.remove("open"));
   document.getElementById("odSave").addEventListener("click", async () => {
+    if(!window.__isAdmin()) return;
     const existing = state.orders.find(x => String(x.id) === String(editingOrderId));
     const payload = {
       date: document.getElementById("odDate").value.trim(),
@@ -1863,6 +2330,7 @@ document.querySelectorAll(".tab").forEach(t => {
     syncTrackerFromServer();
   });
   document.getElementById("odDelete").addEventListener("click", async () => {
+    if(!window.__isAdmin()) return;
     if(!confirm("Видалити цю заявку?")) return;
     overlayOrderDetail.classList.remove("open");
     const ok = await deleteTrackerRow(editingOrderId);
@@ -1874,6 +2342,7 @@ document.querySelectorAll(".tab").forEach(t => {
     const toggle = e.target.closest("[data-action=toggle-brought]");
     if(toggle){
       e.stopPropagation();
+      if(!window.__isAdmin()) return;
       const o = state.orders.find(x => String(x.id) === String(toggle.dataset.id));
       if(!o) return;
       const newVal = !o.labelBrought;
@@ -1891,9 +2360,38 @@ document.querySelectorAll(".tab").forEach(t => {
     if(card) openOrderDetail(card.dataset.id);
   });
  
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
   newOrdersList.addEventListener("click", async (e) => {
+    const cp = e.target.closest("[data-action=copy-num]");
+    if(cp){
+      e.stopPropagation();
+      const ok = await copyText(cp.dataset.num);
+      cp.textContent = ok ? "✓" : "✗";
+      cp.classList.toggle("done", ok);
+      setTimeout(() => { cp.textContent = "📋"; cp.classList.remove("done"); }, 1200);
+      return;
+    }
     const card = e.target.closest(".order-card[data-kind=neworder]");
-    if(!card) return;
+    if(!card || !window.__isAdmin()) return;
     if(confirm("Видалити це зліценіє?")){
       const ok = await deleteTrackerRow(card.dataset.id);
       if(!ok) alert('Не вдалося видалити зліценіє на сервері.');
@@ -1902,7 +2400,7 @@ document.querySelectorAll(".tab").forEach(t => {
   });
 
   document.getElementById("btnClearNewOrders").addEventListener("click", async () => {
-    if(state.newOrders.length===0) return;
+    if(!window.__isAdmin() || state.newOrders.length===0) return;
     if(!confirm("Очистити весь список нових зліценій?")) return;
     await Promise.all(state.newOrders.map(no => deleteTrackerRow(no.id)));
     syncTrackerFromServer();
@@ -1911,7 +2409,7 @@ document.querySelectorAll(".tab").forEach(t => {
   labelsList.addEventListener("click", async (e) => {
     const delBtn = e.target.closest("[data-action=delete-label]");
     if(delBtn){
-      if(confirm("Видалити цей код етикетки?")){
+      if(window.__isAdmin() && confirm("Видалити цей код етикетки?")){
         const ok = await deleteTrackerRow(delBtn.dataset.id);
         if(!ok) alert('Не вдалося видалити етикетку на сервері.');
         syncTrackerFromServer();
@@ -1924,11 +2422,7 @@ document.querySelectorAll(".tab").forEach(t => {
     if(state.orders.length === 0){ alert('Немає заявок для друку.'); return; }
 
     // Той самий порядок, що й на екрані: знайдені (matched) заявки першими.
-    const arr = state.orders.slice().sort((a,b) => {
-      if (!!a.labelBrought !== !!b.labelBrought) return a.labelBrought ? 1 : -1;
-      if (a.matched !== b.matched) return a.matched ? -1 : 1;
-      return sortableDate(a.dateEff).localeCompare(sortableDate(b.dateEff));
-    });
+    const arr = sortedFilteredOrders();
 
     // Текст малюємо на canvas і вставляємо як зображення в PDF, бо вбудовані
     // шрифти jsPDF (helvetica/times/courier) не містять кириличних гліфів.
@@ -1989,13 +2483,13 @@ document.querySelectorAll(".tab").forEach(t => {
   });
 
   document.getElementById("btnClearOrders").addEventListener("click", async () => {
-    if(state.orders.length===0) return;
+    if(!window.__isAdmin() || state.orders.length===0) return;
     if(!confirm("Очистити весь список заявок?")) return;
     await Promise.all(state.orders.map(o => deleteTrackerRow(o.id)));
     syncTrackerFromServer();
   });
   document.getElementById("btnClearLabels").addEventListener("click", async () => {
-    if(state.labels.length===0) return;
+    if(!window.__isAdmin() || state.labels.length===0) return;
     if(!confirm("Очистити весь список етикеток?")) return;
     await Promise.all(state.labels.map(l => deleteTrackerRow(l.id)));
     syncTrackerFromServer();
@@ -2043,6 +2537,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
  
   document.getElementById("btnAddOrder").addEventListener("click", () => {
+    if(!window.__isAdmin()) return;
     resetAddOrderModal();
     overlayAddOrder.classList.add("open");
   });
@@ -2222,6 +2717,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
 
   document.getElementById("btnAddNewOrder").addEventListener("click", () => {
+    if(!window.__isAdmin()) return;
     resetAddNewOrderModal();
     overlayAddNewOrder.classList.add("open");
   });
@@ -2374,6 +2870,7 @@ document.querySelectorAll(".tab").forEach(t => {
   }
  
   document.getElementById("btnAddLabels").addEventListener("click", () => {
+    if(!window.__isAdmin()) return;
     resetAddLabelsModal();
     overlayAddLabels.classList.add("open");
   });
@@ -2457,11 +2954,185 @@ document.querySelectorAll(".tab").forEach(t => {
   });
  
   // ---------- INIT ----------
+  renderModelPicker();
   syncTrackerFromServer();
-  setInterval(renderNewOrders, 30000);
+  setInterval(function(){ recompute(); purgeExpired(); renderOrders(); renderNewOrders(); }, 30000);
   sb.channel('tracker-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, function () { syncTrackerFromServer(); })
     .subscribe();
+})();
+</script>
+
+<script>
+/* ======================= ВХІД ТА ПАРОЛІ (адмін / користувач) ======================= */
+(function () {
+  "use strict";
+  var DEFAULTS = { admin_config: "0000", user_config: "1111" };
+  var CACHE = { admin_config: "prod_admin_hash_cache_v1", user_config: "prod_user_hash_cache_v1" };
+  var $ = function (id) { return document.getElementById(id); };
+  function openTimerTab() { var t = document.querySelector('.tab[data-tab="zlyttya"]'); if (t) t.click(); }
+
+  async function sha256(str) {
+    try {
+      if (window.crypto && crypto.subtle) {
+        var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("prod-tracker:" + str));
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      }
+    } catch (e) {}
+    return "plain:" + str;
+  }
+
+  // Рядок з паролем у спільній базі: data.kind === 'admin_config' або 'user_config'.
+  async function getRow(kind) {
+    if (!sb) return { row: null, error: true };
+    var res = await sb.from(TABLE).select("id, data").order("id", { ascending: true });
+    if (res.error) { console.error("config load error", res.error); return { row: null, error: true }; }
+    var rows = res.data.filter(function (r) { return r.data && r.data.kind === kind; });
+    return { row: rows[0] || null, error: false };
+  }
+
+  async function checkPassword(pw, kind) {
+    var res = await getRow(kind);
+    var h = await sha256(pw);
+    var expected;
+    if (res.error) {
+      expected = localStorage.getItem(CACHE[kind]) || await sha256(DEFAULTS[kind]);
+    } else if (res.row && res.row.data.hash) {
+      expected = res.row.data.hash;
+      localStorage.setItem(CACHE[kind], expected);
+    } else {
+      expected = await sha256(DEFAULTS[kind]);
+      localStorage.removeItem(CACHE[kind]);
+    }
+    return h === expected;
+  }
+
+  // Зберігає новий пароль. Повертає текст помилки або null.
+  async function savePassword(kind, newPw) {
+    var res = await getRow(kind);
+    if (res.error) return "Не вдалося зв'язатися з сервером. Перевірте інтернет.";
+    var hash = await sha256(newPw);
+    var payload = { kind: kind, hash: hash };
+    var out = await (res.row
+      ? sb.from(TABLE).update({ data: payload }).eq("id", res.row.id).select("id, data").single()
+      : sb.from(TABLE).insert({ data: payload }).select("id, data").single());
+    if (out.error) { console.error(out.error); return "Не вдалося зберегти пароль на сервері."; }
+    localStorage.setItem(CACHE[kind], hash);
+    return null;
+  }
+
+  function setRole(role) {
+    try { sessionStorage.setItem("prod_role", role); } catch (e) {}
+    window.__role = role;
+    document.body.classList.remove("role-admin", "role-user", "role-calc");
+    document.body.classList.add("authed", "role-" + role);
+    updateRoleLabel();
+    if (role === "calc") openTimerTab();
+  }
+  function logout() {
+    try { sessionStorage.removeItem("prod_role"); } catch (e) {}
+    // Прибираємо ?mode=... з адреси, щоб знову з'явився екран входу.
+    location.href = location.pathname;
+  }
+  function updateRoleLabel() {
+    var el = $("roleLabel");
+    if (el) el.textContent = window.__role === "admin" ? "Режим: Адміністратор" : (window.__role === "user" ? "Режим: Користувач (перегляд)" : (window.__role === "calc" ? "Режим: Калькулятор (Таймер)" : ""));
+  }
+
+  // ----- екран входу -----
+  var pendingRole = null;
+  var lgStatus = $("lgStatus");
+  function lgMsg(t, err) { lgStatus.textContent = t || ""; lgStatus.className = "lg-status" + (err ? " err" : ""); }
+
+  function askPassword(role) {
+    pendingRole = role;
+    $("lgChoose").style.display = "none";
+    $("lgPass").style.display = "block";
+    $("lgPassTitle").textContent = role === "admin" ? "Введіть пароль адміністратора" : "Введіть пароль користувача";
+    $("lgPassInput").value = "";
+    lgMsg("");
+    setTimeout(function () { $("lgPassInput").focus(); }, 50);
+  }
+  $("lgUser").addEventListener("click", function () { askPassword("user"); });
+  $("lgAdmin").addEventListener("click", function () { askPassword("admin"); });
+  $("lgCalc").addEventListener("click", function () { setRole("calc"); });
+  $("lgBack").addEventListener("click", function () {
+    pendingRole = null;
+    $("lgPass").style.display = "none";
+    $("lgChoose").style.display = "block";
+    lgMsg("");
+  });
+  async function doLogin() {
+    if (!pendingRole) return;
+    var pw = $("lgPassInput").value;
+    if (!pw) { lgMsg("Введіть пароль.", true); return; }
+    var btn = $("lgLogin");
+    btn.disabled = true;
+    lgMsg("Перевірка…");
+    var ok = false;
+    try { ok = await checkPassword(pw, pendingRole === "admin" ? "admin_config" : "user_config"); } catch (e) { console.error(e); }
+    btn.disabled = false;
+    if (ok) { lgMsg(""); setRole(pendingRole); }
+    else { lgMsg("Невірний пароль.", true); $("lgPassInput").select(); }
+  }
+  $("lgLogin").addEventListener("click", doLogin);
+  $("lgPassInput").addEventListener("keydown", function (e) { if (e.key === "Enter") doLogin(); });
+
+  // ----- вихід / зміна режиму -----
+  $("roleSwitch").addEventListener("click", function (e) { e.preventDefault(); logout(); });
+  $("btnLogout").addEventListener("click", logout);
+  updateRoleLabel();
+  if (window.__role === "calc") openTimerTab();
+
+  // ----- зміна пароля адміністратора (Налаштування) -----
+  var pwStatus = $("pwStatus");
+  function pwMsg(t, cls) { pwStatus.textContent = t || ""; pwStatus.className = "status-line" + (cls ? " " + cls : ""); }
+
+  $("btnChangePw").addEventListener("click", async function () {
+    if (!window.__isAdmin()) return;
+    var cur = $("pwCur").value, n1 = $("pwNew").value, n2 = $("pwNew2").value;
+    if (!cur || !n1 || !n2) { pwMsg("Заповніть усі три поля.", "err"); return; }
+    if (n1.length < 4) { pwMsg("Новий пароль має бути не коротший за 4 символи.", "err"); return; }
+    if (n1 !== n2) { pwMsg("Новий пароль і повтор не збігаються.", "err"); return; }
+    var btn = $("btnChangePw");
+    btn.disabled = true;
+    pwMsg("Збереження…");
+    try {
+      if (!(await checkPassword(cur, "admin_config"))) { pwMsg("Поточний пароль невірний.", "err"); btn.disabled = false; return; }
+      var err = await savePassword("admin_config", n1);
+      if (err) { pwMsg(err, "err"); btn.disabled = false; return; }
+      $("pwCur").value = ""; $("pwNew").value = ""; $("pwNew2").value = "";
+      pwMsg("Пароль змінено.", "ok");
+    } catch (e) {
+      console.error(e);
+      pwMsg("Помилка: " + e.message, "err");
+    }
+    btn.disabled = false;
+  });
+
+  // ----- зміна пароля користувача (тільки адмін) -----
+  var upStatus = $("upStatus");
+  function upMsg(t, cls) { upStatus.textContent = t || ""; upStatus.className = "status-line" + (cls ? " " + cls : ""); }
+
+  $("btnChangeUserPw").addEventListener("click", async function () {
+    if (!window.__isAdmin()) return;
+    var n1 = $("upNew").value, n2 = $("upNew2").value;
+    if (!n1 || !n2) { upMsg("Заповніть обидва поля.", "err"); return; }
+    if (n1.length < 4) { upMsg("Пароль має бути не коротший за 4 символи.", "err"); return; }
+    if (n1 !== n2) { upMsg("Паролі не збігаються.", "err"); return; }
+    var btn = $("btnChangeUserPw");
+    btn.disabled = true;
+    upMsg("Збереження…");
+    try {
+      var err = await savePassword("user_config", n1);
+      if (err) { upMsg(err, "err"); }
+      else { $("upNew").value = ""; $("upNew2").value = ""; upMsg("Пароль користувача змінено.", "ok"); }
+    } catch (e) {
+      console.error(e);
+      upMsg("Помилка: " + e.message, "err");
+    }
+    btn.disabled = false;
+  });
 })();
 </script>
 
@@ -2768,7 +3439,7 @@ document.querySelectorAll(".tab").forEach(t => {
     if (e.target === overlay || e.target.closest("[data-act=close]")) { closeInfo(); return; }
     const sw = e.target.closest("[data-act=brought]");
     if (sw) {
-      if (!sw.dataset.oid) return;
+      if (!sw.dataset.oid || !window.__isAdmin()) return;
       sw.classList.toggle("on");
       await window.__trToggleBrought(sw.dataset.oid);
       lastHtml = ""; renderInfo();
@@ -2776,6 +3447,7 @@ document.querySelectorAll(".tab").forEach(t => {
     }
     const b = e.target.closest("[data-act=del]");
     if (b) {
+      if (!window.__isAdmin()) return;
       const names = { zl: "картку злиття", no: "зліценіє", ord: "заявку", lb: "етикетку" };
       if (!confirm("Видалити " + names[b.dataset.kind] + "? Запис зникне і у відповідній вкладці.")) return;
       const id = b.dataset.id;
