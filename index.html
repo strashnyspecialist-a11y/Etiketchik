@@ -1067,6 +1067,7 @@ if (window.supabase) {
 //  - 'order'                -> заявка (модуль "Заявки")
 //  - 'label'                -> код етикетки (модуль "Етикетки")
 //  - 'tracker_machine_list' -> один запис зі списком машин для заявок/етикеток
+//  - 'tg_message'           -> повідомлення для Telegram (черга, її забирає бот-скрипт)
 // Записи, зроблені до цього оновлення, не мають поля kind і трактуються як 'zlyttya'
 // (щоб старі дані з контролю злиття лишились на місці).
 const TABLE = 'machines';
@@ -2953,6 +2954,138 @@ document.querySelectorAll(".tab").forEach(t => {
     syncTrackerFromServer();
   });
  
+  // ---------- TG✉️: вибір карток → текст → підтвердження → черга для бота ----------
+  (function(){
+    const css = document.createElement('style');
+    css.textContent = `
+      body.role-user .btn-tg{ display:none !important; }
+      .mod-tracker .order-card.tg-sel{ outline:2px solid #2f9bff; box-shadow:0 0 12px rgba(47,155,255,.45); }
+      #tgBar{ position:fixed; left:0; right:0; bottom:0; z-index:90; display:none; gap:8px; align-items:center;
+        padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:#1c2024; border-top:1px solid #343c43; }
+      #tgBar.open{ display:flex; }
+      #tgBar .tg-count{ flex:1; font-size:13px; color:#eceeef; }
+    `;
+    document.head.appendChild(css);
+
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="mod-tracker" id="tgBar">
+        <span class="tg-count" id="tgCount">Обрано: 0</span>
+        <button class="btn btn-ghost" id="tgCancel" type="button">Скасувати</button>
+        <button class="btn btn-primary" id="tgNext" type="button">Надіслати</button>
+      </div>
+      <div class="mod-tracker overlay" id="overlayTg">
+        <div class="modal">
+          <h2>Повідомлення в Telegram<span class="sub">Перевірте й за потреби відредагуйте текст</span></h2>
+          <div class="field"><textarea id="tgText"></textarea></div>
+          <div class="status-line" id="tgStatus"></div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="tgClose" type="button">Назад</button>
+            <button class="btn" id="tgCopy" type="button">Копіювати</button>
+            <button class="btn btn-primary" id="tgConfirm" type="button">Підтвердити</button>
+          </div>
+        </div>
+      </div>`);
+
+    document.querySelector('#view-neworders .toolbar').insertAdjacentHTML('beforeend',
+      '<button class="btn btn-tg" data-tg="neworders" type="button">TG✉️</button>');
+    document.querySelector('#view-orders .toolbar').insertAdjacentHTML('beforeend',
+      '<button class="btn btn-tg" data-tg="orders" type="button">TG✉️</button>');
+
+    const lists = { neworders: document.getElementById('newOrdersList'), orders: document.getElementById('ordersList') };
+    const bar = document.getElementById('tgBar');
+    const ov = document.getElementById('overlayTg');
+    const txt = document.getElementById('tgText');
+    const st = document.getElementById('tgStatus');
+    let mode = null;
+    const sel = new Set();
+
+    function items(){ return mode === 'neworders' ? state.newOrders : state.orders; }
+    function count(){ document.getElementById('tgCount').textContent = 'Обрано: ' + sel.size; }
+    function marks(){
+      document.querySelectorAll('.order-card.tg-sel').forEach(c => c.classList.remove('tg-sel'));
+      if(!mode) return;
+      lists[mode].querySelectorAll('.order-card').forEach(c => c.classList.toggle('tg-sel', sel.has(c.dataset.id)));
+    }
+    function setMode(m){ mode = m; sel.clear(); bar.classList.toggle('open', !!m); count(); marks(); }
+
+    // Після кожного перемальовування списків повертаємо підсвітку вибраних карток
+    const _ro = renderOrders, _rn = renderNewOrders;
+    renderOrders = function(){ _ro(); marks(); };
+    renderNewOrders = function(){ _rn(); marks(); };
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.btn-tg');
+      if(!b || !window.__isAdmin()) return;
+      setMode(mode === b.dataset.tg ? null : b.dataset.tg);
+    });
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setMode(null)));
+
+    // У режимі вибору клік по картці лише виділяє її
+    Object.keys(lists).forEach(k => {
+      lists[k].addEventListener('click', e => {
+        if(mode !== k) return;
+        const card = e.target.closest('.order-card');
+        if(!card) return;
+        e.stopPropagation(); e.preventDefault();
+        const id = card.dataset.id;
+        if(sel.has(id)) sel.delete(id); else sel.add(id);
+        card.classList.toggle('tg-sel', sel.has(id));
+        count();
+      }, true);
+    });
+
+    function mshort(m){
+      const k = String(m || '').match(/([A-Za-z])\s*-?\s*(\d{2,4})/);
+      return k ? (k[1] + k[2]).toUpperCase() : (m || 'машина?');
+    }
+    function qtyText(v){
+      const t = String(v || '').trim();
+      if(!t) return '? шт';
+      return /^[\d\s.,]+$/.test(t) ? t.replace(/\s+/g, '') + 'шт' : t;
+    }
+    function lineFor(x){
+      const code = String(x.labelCode || '').replace(/[()\s]/g, '');
+      const qty = mode === 'neworders' ? x.ilosc : x.iloscNaZleceniu;
+      return `${mshort(x.machine)} (${code || 'код?'}) ${qtyText(qty)}`;
+    }
+
+    document.getElementById('tgCancel').addEventListener('click', () => setMode(null));
+    document.getElementById('tgNext').addEventListener('click', () => {
+      const lines = Array.from(sel)
+        .map(id => items().find(x => String(x.id) === id))
+        .filter(Boolean).map(lineFor);
+      if(!lines.length){ alert('Спочатку виберіть хоча б одну картку.'); return; }
+      txt.value = lines.join('\n');
+      st.textContent = ''; st.className = 'status-line';
+      document.getElementById('tgConfirm').disabled = false;
+      ov.classList.add('open');
+    });
+    document.getElementById('tgClose').addEventListener('click', () => ov.classList.remove('open'));
+    document.getElementById('tgCopy').addEventListener('click', async () => {
+      const ok = await copyText(txt.value);
+      st.textContent = ok ? 'Скопійовано в буфер обміну.' : 'Не вдалося скопіювати.';
+      st.className = 'status-line ' + (ok ? 'ok' : 'err');
+    });
+    document.getElementById('tgConfirm').addEventListener('click', async () => {
+      if(!window.__isAdmin()) return;
+      const text = txt.value.trim();
+      if(!text){ st.textContent = 'Текст порожній.'; st.className = 'status-line err'; return; }
+      const btn = document.getElementById('tgConfirm');
+      btn.disabled = true;
+      st.textContent = 'Відправка…'; st.className = 'status-line';
+      const row = await insertTrackerRow('tg_message', { text, createdAt: Date.now() });
+      if(!row){
+        btn.disabled = false;
+        st.textContent = 'Не вдалося зберегти на сервері. Спробуйте ще раз.';
+        st.className = 'status-line err';
+        return;
+      }
+      st.textContent = 'Готово: бот надішле в групу протягом ~1 хв.';
+      st.className = 'status-line ok';
+      setTimeout(() => { ov.classList.remove('open'); setMode(null); }, 1500);
+    });
+  })();
+
   // ---------- INIT ----------
   renderModelPicker();
   syncTrackerFromServer();
