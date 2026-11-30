@@ -1,5 +1,5 @@
 const { TG_BOT_TOKEN, TG_CHAT_ID, SUPABASE_URL, SUPABASE_KEY } = process.env;
-const WINDOW_MIN = 15;
+const WINDOW_MIN = 15; // сповіщати, коли лишилось <= 15 хв
 
 const headers = {
   apikey: SUPABASE_KEY,
@@ -15,11 +15,15 @@ function compute(m) {
   return { finish, remainingSec: (finish - Date.now()) / 1000 };
 }
 
-async function tg(text) {
+// html = true: повідомлення таймера (з <b>), false: звичайний текст з додатку
+async function tg(text, html = true) {
+  const body = html
+    ? { chat_id: TG_CHAT_ID, text, parse_mode: "HTML" }
+    : { chat_id: TG_CHAT_ID, text };
   const r = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: "HTML" }),
+    body: JSON.stringify(body),
   });
   if (!r.ok) throw new Error("Telegram: " + (await r.text()));
 }
@@ -30,6 +34,20 @@ async function tg(text) {
   const rows = await res.json();
   console.log("Записей в базе:", rows.length);
 
+  // 1) Повідомлення, підтверджені в додатку (кнопка TG✉️): відправляємо й видаляємо з черги
+  for (const row of rows) {
+    const m = row.data;
+    if (!m || m.kind !== "tg_message" || !m.text) continue;
+    try {
+      await tg(m.text, false);
+      await fetch(`${SUPABASE_URL}/rest/v1/machines?id=eq.${row.id}`, { method: "DELETE", headers });
+      console.log("Надіслано повідомлення з додатку");
+    } catch (e) {
+      console.error(e.message);
+    }
+  }
+
+  // 2) Сповіщення таймера про кінець злиття
   for (const row of rows) {
     const m = row.data;
     if (!m || (m.kind && m.kind !== "zlyttya")) continue;
