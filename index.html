@@ -354,6 +354,11 @@ footer{
 .mod-tracker .review-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
 .mod-tracker .review-card .rc-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
 .mod-tracker .review-card .rc-head span{ font-size:11px; color:var(--text-dim); font-family:var(--mono); }
+/* Заявка без розпізнаного коду етикетки - підсвічуємо, щоб ввести код вручну */
+.mod-tracker .review-card.no-label{ border-color:var(--red); box-shadow:0 0 0 1px rgba(227,91,61,.25); }
+.mod-tracker .review-card.no-label .rc-label{ border-color:var(--red); }
+.mod-tracker .review-card .rc-hint{ display:none; font-size:11.5px; color:var(--red); margin-top:5px; line-height:1.4; }
+.mod-tracker .review-card.no-label .rc-hint{ display:block; }
 .mod-tracker .code-chip{
   display:inline-block; background:var(--surface-3); border:1px solid var(--border); color:var(--amber);
   font-family:var(--mono); font-size:13px; padding:6px 10px; border-radius:7px; margin:0 6px 6px 0;
@@ -925,7 +930,7 @@ body.role-user #overlayOrderDetail select{ pointer-events:none; }
     <div class="field"><label>Numer zlecenia</label><input type="text" id="odNumer"></div>
     <div class="field"><label>Numer katalogowy</label><input type="text" id="odKatalogowy"></div>
     <div class="field"><label>Nazwa</label><input type="text" id="odNazwa"></div>
-    <div class="field"><label>Uwagi do zamówienia (код етикетки)</label><input type="text" id="odLabel"></div>
+    <div class="field"><label>Uwagi do zamówienia (код етикетки)</label><input type="text" id="odLabel" placeholder="напр. E077433 або 077433"></div>
     <div class="field"><label>Uwagi do zlecenia</label><input type="text" id="odUwagiZlecenia"></div>
     <div class="field"><label>Ilość na zleceniu</label><input type="text" id="odIlosc"></div>
     <div class="modal-actions">
@@ -2590,7 +2595,9 @@ document.querySelectorAll(".tab").forEach(t => {
         records.forEach(rec => {
           const clean = {};
           ORDER_FIELD_SCHEMA.forEach(k => clean[k] = (rec[k]!==undefined && rec[k]!==null) ? String(rec[k]).trim() : '');
-          if(!labelDigitsOf(clean)){ skipped++; return; }
+          // Заявку зберігаємо, навіть якщо код етикетки не розпізнано (його можна ввести вручну на етапі перевірки).
+          // Пропускаємо лише повністю порожні записи: без номера замовлення і без коду етикетки.
+          if(!clean.numer_zlecenia && !labelDigitsOf(clean)){ skipped++; return; }
           const idx = rawResults.findIndex(r => r.numer_zlecenia && r.numer_zlecenia === clean.numer_zlecenia);
           if(idx >= 0) rawResults[idx] = mergeOrderRecord(rawResults[idx], clean);
           else rawResults.push(clean);
@@ -2607,14 +2614,17 @@ document.querySelectorAll(".tab").forEach(t => {
     if(rawResults.length === 0){
       if(failures === 0){
         aoStatus.textContent = skipped > 0
-          ? `Не знайдено жодної заявки з розпізнаним номером етикетки (пропущено ${skipped}).`
+          ? `Не знайдено жодної заявки з розпізнаним номером замовлення (пропущено порожніх: ${skipped}).`
           : "Заявок не знайдено. Перевірте фото та спробуйте ще раз.";
         aoStatus.className = "status-line err";
       }
       return;
     }
  
-    aoStatus.textContent = `Знайдено заявок: ${rawResults.length}` + (skipped > 0 ? ` (пропущено ${skipped} без номера етикетки)` : '');
+    const noLabelCount = rawResults.filter(r => !labelDigitsOf(r)).length;
+    aoStatus.textContent = `Знайдено заявок: ${rawResults.length}`
+      + (noLabelCount > 0 ? ` (без коду етикетки: ${noLabelCount} — введіть вручну)` : '')
+      + (skipped > 0 ? ` (пропущено порожніх: ${skipped})` : '');
     aoStatus.className = "status-line ok";
  
     aoReviewData = rawResults.map(rec => {
@@ -2648,7 +2658,7 @@ document.querySelectorAll(".tab").forEach(t => {
  
     const wrap = document.getElementById("aoReviewList");
     wrap.innerHTML = aoReviewData.map((o, i) => `
-      <div class="review-card" data-idx="${i}">
+      <div class="review-card ${extractDigits(o.labelCode) ? '' : 'no-label'}" data-idx="${i}">
         <div class="rc-head"><span>Заявка ${i+1}</span></div>
         <div class="row2">
           <div class="field"><label>Дата початку</label><input type="text" class="rc-date" value="${escapeAttr(o.date)}"></div>
@@ -2657,7 +2667,11 @@ document.querySelectorAll(".tab").forEach(t => {
         <div class="field"><label>Numer zlecenia</label><input type="text" class="rc-numer" value="${escapeAttr(o.numerZlecenia)}"></div>
         <div class="field"><label>Numer katalogowy</label><input type="text" class="rc-katalogowy" value="${escapeAttr(o.nrKatalogowy)}"></div>
         <div class="field"><label>Nazwa</label><input type="text" class="rc-nazwa" value="${escapeAttr(o.nazwaProduktu)}"></div>
-        <div class="field"><label>Uwagi do zamówienia (код етикетки)</label><input type="text" class="rc-label" value="${escapeAttr(o.labelCode)}"></div>
+        <div class="field">
+          <label>Uwagi do zamówienia (код етикетки)</label>
+          <input type="text" class="rc-label" placeholder="напр. E077433 або 077433" value="${escapeAttr(o.labelCode)}">
+          <div class="rc-hint">⚠️ Код етикетки не розпізнано. Введіть його вручну (6 цифр) — або збережіть без нього і додайте пізніше в картці заявки.</div>
+        </div>
         <div class="field"><label>Uwagi do zlecenia</label><input type="text" class="rc-uwagizlec" value="${escapeAttr(o.uwagiZlecenia)}"></div>
         <div class="field"><label>Ilość na zleceniu</label><input type="text" class="rc-ilosc" value="${escapeAttr(o.iloscNaZleceniu)}"></div>
       </div>
@@ -2666,6 +2680,14 @@ document.querySelectorAll(".tab").forEach(t => {
       fillMachineSelect(card.querySelector(".rc-machine"), aoReviewData[i].machine);
     });
   }
+ 
+  // Під час ручного введення коду етикетки одразу прибираємо/повертаємо червону підсвітку картки.
+  document.getElementById("aoReviewList").addEventListener("input", (e) => {
+    const inp = e.target.closest(".rc-label");
+    if(!inp) return;
+    const card = inp.closest(".review-card");
+    if(card) card.classList.toggle("no-label", !extractDigits(inp.value));
+  });
  
   document.getElementById("aoBack").addEventListener("click", () => resetAddOrderModal());
  
